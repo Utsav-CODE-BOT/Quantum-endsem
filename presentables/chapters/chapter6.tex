@@ -1,0 +1,36 @@
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{SYSTEM TESTING}
+\fancyhead[R]{December 2026}
+\fancyfoot[L]{Dept. of AI \& DS, ASAI, Bengaluru}
+\fancyfoot[R]{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\thispagestyle{fancy}
+
+\section{Testing Strategy}
+Testing covers data preparation, configuration validation, circuit construction, search scoring, noisy inference, persistence and dashboard integration. Unit tests check individual mathematical and data transformations; regression tests focus on previously fragile edge cases such as invalid probability arrays and unsuccessful candidate evaluations. The purpose is to ensure invalid inputs cannot silently contaminate search ranking.
+
+\section{Recorded Test Results}
+The current public GitHub repository includes a JSON test report associated with commit \texttt{1061f67}, recording 148 passing tests, zero failures, zero skips and exit code zero. Commit \texttt{7983bfb} records that report. These counts are sourced directly from the archived repository test logs, because executing the live suite requires the pinned Qiskit, Aer and Streamlit environment.
+
+\begin{table}[h]
+\centering
+\caption{Saved test-report summary from repository test logs}
+\begin{tabular}{lr}
+\toprule
+Measure & Recorded value \\
+\midrule
+Total tests & 148 \\
+Passed & 148 \\
+Failed / errors & 0 / 0 \\
+Skipped & 0 \\
+Exit code & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Correctness and Reproducibility Checks}
+The artifact audit verifies that the controlled split contains 200/60/100 examples, that the selected architecture's metrics sum to 53/60 correct validation predictions and 90/100 correct test predictions, and that the stored fitness components reproduce the displayed scalar score after rounding. The script supplied by the project can verify checkpoint loading and model inference again after installation, without rerunning architecture search.
+
+\section{Limitations of Verification}
+Static inspections and saved tests do not imply a fresh full training run or hardware-level validation. An end-user evaluation should execute the test suite and checkpoint verification in the pinned environment, launch the Streamlit interface and confirm that saved figures match the current JSON. The small evaluation set magnifies the effect of one prediction: changing one test classification shifts accuracy by one percentage point.

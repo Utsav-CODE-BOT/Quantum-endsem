@@ -1,0 +1,71 @@
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{RESULTS AND ANALYSIS}
+\fancyhead[R]{December 2026}
+\fancyfoot[L]{Dept. of AI \& DS, ASAI, Bengaluru}
+\fancyfoot[R]{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\thispagestyle{fancy}
+
+\section{Selected Architecture and Search Outcome}
+The selected candidate \texttt{arch\_4169ee9360} has four qubits, three configured ansatz layers, depth 10, 37 logical gates, one CX gate and 32 trainable parameters. The saved search history records three generations and nine unique evaluated architectures. The discovery evaluation and standardized benchmark used different optimizer budgets and must not be combined into one result: discovery used \texttt{maxiter=25}, with 90.00\% validation and 88.00\% test accuracy; the later standardized benchmark used \texttt{maxiter=35}, with 88.33\% validation and 90.00\% test accuracy.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\textwidth]{fig1_search_convergence.png}
+\caption{Fitness progression from the saved evolutionary search. The display reflects the project experiment rather than a new search run.}
+\end{figure}
+
+\section{Standardized Model Comparison}
+Table~7.1 reports the standardized experiment \texttt{EXP-BENCH-20261120}. The fixed shallow circuit scores 99\% test accuracy, and the standard fixed VQC reaches 95\%. The selected optimized model scores 90\%. Classical linear and RBF SVM baselines both score 100\% on this particular four-dimensional sample. These comparisons do not support a quantum advantage claim.
+
+\begin{table}[h]
+\centering
+\caption{Standardized benchmark on the same processed test partition}
+\begin{tabular}{lrr}
+\toprule
+Model & Val. acc. & Test acc. \\
+\midrule
+Linear SVM & 100.00\% & 100.00\% \\
+RBF SVM & 100.00\% & 100.00\% \\
+Classical MLP & 30.00\% & 40.00\% \\
+Fixed shallow VQC & 100.00\% & 99.00\% \\
+Fixed standard VQC & 98.33\% & 95.00\% \\
+Fixed deep VQC & 93.33\% & 92.00\% \\
+Search-selected VQC & 88.33\% & 90.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{fig3_model_comparison.png}
+\caption{Model accuracy comparison using saved standardized experiment data.}
+\end{figure}
+
+\section{Resource--Accuracy Tradeoff}
+The standard fixed baseline has depth 12 and six CX gates, whereas the selected model has depth 10 and one CX. The change represents $(6 - 1)/6 = 83.33\%$ fewer CX gates, at a test-accuracy decrease of $95 - 90 = 5$ percentage points. Total logical gates instead increase from 34 to 37, so it would be incorrect to claim an 83.33\% reduction in all gates or physical execution cost. The complexity component is
+\begin{equation}
+C = \frac{1}{2}\left(\frac{10}{50} + \frac{1}{30}\right) = 0.1167.
+\end{equation}
+Given $P = 0.8833$ and $R = 1.0000$ for the saved validation evaluation, Equation~\ref{eq:fitness_ch4} returns $F \approx 0.6067$.
+
+\section{Confusion Matrices and Noise Robustness}
+The selected model correctly predicts 90 of 100 test examples. Its saved confusion matrix is $\begin{bmatrix}41 & 9 \\ 1 & 49\end{bmatrix}$, and its validation confusion matrix is $\begin{bmatrix}23 & 7 \\ 0 & 30\end{bmatrix}$. These counts provide a transparent check on the accuracy percentages.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\textwidth]{fig5_confusion_matrices.png}
+\caption{Saved baseline and optimized classifier confusion matrices.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{noise_verified.png}
+\caption{Noise-regime test accuracy regenerated from the saved experiment JSON; depths and CX counts use standardized metadata.}
+\end{figure}
+
+For the search-selected VQC, 90\% ideal test accuracy falls to 89\% under the saved high-noise setting. Relative test retention is $89/90 = 98.89\%$. This is a separate test-set quantity, not the validation robustness term used when calculating the architecture's search fitness. Because the benchmark uses a small sample, coarse-shot simulation and fixed configurations, it does not establish a general noise advantage.
+
+\section{Interpretation}
+The result illustrates an interpretable engineering tradeoff: a search procedure can choose fewer entangling gates when they do not sufficiently improve the weighted objective on the supplied validation set. A different weight choice, broader architecture space or larger dataset could produce a different ranking. The strongest model by raw test accuracy is not the same as the selected model by weighted resource-aware fitness.

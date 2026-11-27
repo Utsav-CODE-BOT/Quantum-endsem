@@ -1,0 +1,23 @@
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{LITERATURE REVIEW}
+\fancyhead[R]{December 2026}
+\fancyfoot[L]{Dept. of AI \& DS, ASAI, Bengaluru}
+\fancyfoot[R]{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\thispagestyle{fancy}
+
+\section{Variational Quantum Learning}
+A VQC prepares a feature-dependent quantum state, applies a parameterized ansatz and converts measurements into class probabilities. Circuit-centric classifiers can be trained by minimizing a supervised loss with a classical optimizer \cite{schuld2020circuit}. Quantum feature spaces provide a wider research motivation for such hybrid models \cite{havlicek2019supervised}, but better performance than strong classical baselines must be demonstrated rather than assumed. The present project tests the practical implication that circuit structure is itself a tunable part of this hybrid model.
+
+\section{Noise, Depth and Trainability}
+Preskill characterizes the NISQ setting in terms of limited coherent operations and imperfect devices \cite{preskill2018nisq}. Reviews of variational algorithms discuss both the practical promise and the bottlenecks arising from noise and optimization \cite{cerezo2021vqa}. Deep parameterized models can sometimes exhibit small gradients, a phenomenon studied in barren-plateau research \cite{mcclean2018barren}. However, this project's optimizer is COBYLA and it does not measure gradient variance. Consequently, weaker performance of deeper baselines cannot be presented as proof of a barren plateau.
+
+\section{Quantum Circuit Architecture Search}
+Du and colleagues treat the sequence of gates and entanglers as searchable choices in variational algorithms \cite{du2022qas}. This motivates separating a compact, discrete architecture representation from the continuous parameters trained within each candidate. Here, the search objective assigns a positive reward to validation performance, a negative penalty to depth and two-qubit count, and a bounded reward to noise retention. The selected weights define one scalar ranking; varying the weights could change the selected circuit.
+
+\section{Classical Preprocessing and Benchmarks}
+Fashion-MNIST supplies ten categories of clothing images \cite{xiao2017fashion}. Principal component analysis (PCA) is a classical projection that compresses the input representation into a smaller feature space \cite{jolliffe2002pca}. Because preprocessing choices can strongly affect separability, a fair pilot study must retain classical baselines evaluated on the same projected inputs. Support vector machines and a small multilayer perceptron are therefore compared with fixed and optimized VQCs using scikit-learn \cite{pedregosa2011scikit}. Their results measure performance on this particular sample and cannot establish claims about all Fashion-MNIST images or classes.
+
+\section{Gap Addressed by the Project}
+The gap addressed is primarily practical integration: a repeatable way to specify architectures, reject invalid evaluations, save model checkpoints, score candidates on multiple engineering criteria and present the tradeoff in one reproducible prototype. This is a course-scale extension of known QAS ideas, not a claim to invent evolutionary optimization or variational circuits.

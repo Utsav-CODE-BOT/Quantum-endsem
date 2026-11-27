@@ -1,0 +1,25 @@
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{SYSTEM IMPLEMENTATION}
+\fancyhead[R]{December 2026}
+\fancyfoot[L]{Dept. of AI \& DS, ASAI, Bengaluru}
+\fancyfoot[R]{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\thispagestyle{fancy}
+
+\section{Data Preparation Pipeline}
+The \texttt{src/data} package separates dataset loading from preprocessing. The pipeline selects the two Fashion-MNIST classes, creates fixed-seed stratified splits and fits PCA on the training partition only. Scaling parameters also come only from training projections. The same fitted transforms are applied to the other partitions, making validation and test metrics out-of-sample relative to preprocessing.
+
+The stored processed array retains 4 numerical features per example; their angle interpretation matches the four-qubit encoding. Data files and fitting metadata are saved so that reconstruction does not require recomputing PCA from an accidentally larger pool. This decision matters because leakage from held-out data could make small-sample accuracy appear artificially high.
+
+\section{Circuit Generation and Classifier Training}
+The \texttt{src/quantum} package defines a validated architecture schema, circuit generator and a configurable VQC. An individual candidate specifies its rotation axes, layers, pairwise or other entanglement structure, and measurement strategy. Its continuous parameters are fitted on training examples using COBYLA; prediction maps measurement probabilities to class probabilities by parity. The chosen architecture is recorded as \texttt{arch\_4169ee9360}, using three configured layers, $R_x$ and $R_y$ rotations, pairwise entanglement, an entanglement frequency of two and parity measurement.
+
+\section{Search and Candidate Evaluation}
+The \texttt{src/search} and evaluation modules generate candidate architectures, fit them and calculate validation metrics. A candidate's fitness is obtained from accuracy, metadata and noisy validation performance. Tournament selection, uniform crossover and discrete mutation produce new generations; elite retention protects the strongest surviving candidate. Search history includes architecture identifiers, best fitness and runtime fields. Errors and non-finite scores are excluded from successful-candidate selection so a failed training or noise simulation is not interpreted as a valid low-cost architecture.
+
+\section{Noise Evaluation and Persistence}
+The Qiskit Aer density-matrix simulator evaluates finite-shot distributions under depolarizing and readout errors \cite{qiskitaer2026}. Probabilities are validated before normalizing. The saved experiment protocol uses 1024 shots at each noise setting. Candidate caches depend on inputs and noise/fitness configuration so that incompatible evaluations are not reused accidentally. Selected models are stored as checkpoints and JSON artifacts; code-level safeguards include atomic replacement of the best-architecture file.
+
+\section{Dashboard and Reproducibility}
+A Streamlit user interface organizes model comparisons, search progress and noise figures. Because interactive apps may perform long simulations, the repository also preserves static result files and saved plots that can be inspected independently of a live demonstration. The reproducibility script \texttt{scripts/verify\_reproducibility.py} is intended to reload checkpoints, check stored weight hashes and reconstruct predictions without retraining. The repository-recorded test execution report applies to the correction commit, and archived test logs record verified execution outcomes on that codebase.
