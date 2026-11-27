@@ -1,0 +1,238 @@
+% AMRITA UNIVERSITY B.Tech Project Template latex template... %
+
+\documentclass[a4paper, 12pt]{report}
+\usepackage[margin=0.8in]{geometry}  % Set margins
+\usepackage{amsmath, amsfonts, amssymb}  % Math-related packages
+\usepackage{graphicx}  % To include graphics
+\usepackage[english]{babel}
+\usepackage[autostyle, english=american]{csquotes}
+\usepackage{setspace}  % Line spacing control
+\usepackage{xcolor}  % For text coloring
+\usepackage{cite}  % For citations
+\usepackage{fancyhdr}  % Custom header/footer
+\usepackage{titletoc}  % Control table of contents formatting
+\graphicspath{{images/}}  % Directory for images
+\onehalfspacing  % Set line spacing to 1.5
+\setcounter{tocdepth}{3}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\setlength{\headheight}{15pt}
+\titleformat{\chapter}[display]{\bfseries\filcenter}{\huge\chaptername~\thechapter}{3.8ex}{\Huge}
+
+%-------------------------------------------------------------
+% Title page setup
+\begin{document}
+\pagenumbering{gobble}  % Suppress page numbering on title page
+\thispagestyle{empty}
+
+\begin{large}
+    \begin{center}
+        {\large\bfseries{SELF-ADAPTIVE QUANTUM NEURAL NETWORKS WITH RESOURCE-AWARE ARCHITECTURE OPTIMIZATION}}\\  % Project title (centered and bold)
+        \vspace{0.5cm}
+        \textbf{A PROJECT REPORT \\ (23AID303 QUANTUM COMPUTING AND ALGORITHMS)} \\
+        \vspace{0.5cm}
+        \textbf{Submitted by --- Team 21} \\
+        \vspace{0.65cm}
+        {\normalsize
+        \begingroup
+        \renewcommand{\arraystretch}{1.65}
+        \begin{tabular}{@{}l@{\hspace{0.6cm}}l@{}}
+        BL.AI.U4AID24071 & Utsav D. \\
+        BL.AI.U4AID24070 & Rishhav T. \\
+        BL.AI.U4AID24086 & Busireddy Lakshmi Narasimha Reddy \\
+        \end{tabular}
+        \endgroup
+        } \\
+        \vspace{0.6cm}
+
+        {\Large\bfseries{BACHELOR OF TECHNOLOGY}} \\
+        \vspace{0.5cm}
+        \textbf{IN} \\
+        \vspace{0.5cm}
+        {\Large\textbf{ARTIFICIAL INTELLIGENCE AND DATA SCIENCE}} \\
+   %       {\Large\textbf{(ARTIFICIAL INTELLIGENCE)}} \\
+        \vspace{0.6cm}
+
+        \includegraphics[width=0.30\textwidth]{univA.png} \\  % University logo
+        \vspace{0.65cm}
+        AMRITA SCHOOL OF ARTIFICIAL INTELLIGENCE\\
+        {AMRITA VISHWA VIDYAPEETHAM} \\
+        { BENGALURU - 560 035} \\
+
+        {December 2026} %Specify the month and year
+    \end{center}
+\end{large}
+%-------------------------------------------------------------\newpage
+
+
+%--------------------
+\newpage
+\begin{center}
+    {\large AMRITA VISHWA VIDYAPEETHAM}\\
+        \vspace{0.2cm}
+    {\large AMRITA SCHOOL OF ARTIFICIAL INTELLIGENCE}\\
+        \vspace{0.2cm}
+    {\large BENGALURU, 560035}\\
+    \vspace{0.5cm}
+    \includegraphics[width=0.22\textwidth]{univA.png}\\
+
+    \vspace{0.5cm}
+    {\large\bfseries BONAFIDE CERTIFICATE}\\[0.5cm]
+
+    This is to certify that the project report entitled \textbf{“Self-Adaptive Quantum Neural Networks with Resource-Aware Architecture Optimization”} submitted by
+
+    \begin{center}
+    \begin{tabular}{@{}ll@{}}
+    BL.AI.U4AID24071 & Utsav D. \\
+    BL.AI.U4AID24070 & Rishhav T. \\
+    BL.AI.U4AID24086 & Busireddy Lakshmi Narasimha Reddy
+    \end{tabular}
+    \end{center}
+
+   \justify {in partial fulfillment of the requirements of the course 23AID303 - Quantum Computing and Algorithms, as part of the Bachelor of Technology degree in \textbf{“ARTIFICIAL INTELLIGENCE AND DATA SCIENCE”}, is a bonafide record of the work carried out as part of the required coursework at Amrita Vishwa Vidyapeetham, Bengaluru. }
+
+    \vspace{0.65cm}
+
+    \begin{flushright}
+    Prof. Supriya M.\\
+    Professor, Dept. of CSE\\
+    Amrita School of Computing, Bengaluru\\
+    Amrita Vishwa Vidyapeetham, India
+    \end{flushright}
+    \vspace{0.3cm}
+    This project report was evaluated on \rule{3cm}{0.4pt}
+    \vspace{0.4cm}
+
+    Supriya M.
+\end{center}
+
+%---------------------------------------------------------
+
+%---------------------------------------------------
+% Acknowledgements page
+\clearpage
+\pagenumbering{roman}  % Start roman numbering from acknowledgements page
+
+\begin{center}
+    \Large\bfseries{ACKNOWLEDGEMENTS}  % Centered heading
+\end{center}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENTS}  % Add to TOC
+
+\begin{sloppypar}
+We acknowledge the support and academic environment provided by
+Amrita Vishwa Vidyapeetham, Bengaluru, and the Amrita School of Artificial
+Intelligence in completing the course project for 23AID303 --- Quantum
+Computing and Algorithms. We thank the course faculty named in the supplied
+template, Prof. Supriya M., for the learning framework and project evaluation
+opportunity. We also appreciate the open-source contributors to Qiskit,
+scikit-learn, and the public Fashion-MNIST dataset that make reproducible
+technical learning possible.\par\medskip
+The analysis, interpretation, and presentation of the results in this
+submission remain the responsibility of Team 21. The saved experimental
+artifacts are reported as recorded in the project repository, without
+claiming independent hardware experiments.
+\end{sloppypar}
+
+%-----------------------------------------------------------------
+	%-----------------------------------------------------------------
+	%----------------------------------------------------------------------
+ \newpage
+\begin{center}
+    \Large\bfseries{ABSTRACT } % Centering the title with bold font
+\end{center}
+\addcontentsline{toc}{chapter}{ABSTRACT}  % Add to TOC
+\justify
+This report presents a resource-aware search framework for four-qubit variational quantum
+classifiers (VQCs). A controlled 360-example binary Fashion-MNIST task distinguishes
+T-shirts/tops from ankle boots after training-only principal component analysis reduces
+each image to four angle-encoded features. Evolutionary architecture search chooses circuit
+layers, rotation gates and entanglement patterns by maximizing a weighted combination
+of validation accuracy and simulated noise robustness while penalizing circuit depth
+and two-qubit gates. The selected architecture has depth 10, one CX gate and 32 trainable
+parameters. A standardized benchmark reports 88.33\% validation accuracy and 90.00\%
+held-out test accuracy; the fixed standard VQC reaches 95.00\% test accuracy using
+six CX gates. The search therefore reduces the reference CX count by 83.33\% at a
+five-percentage-point accuracy cost. Simulated high-noise test accuracy is 89.00\%,
+compared with 90.00\% under ideal simulation. Results are confined to a small pilot
+dataset and Qiskit Aer noise models; they do not establish a quantum advantage or
+physical-hardware performance. The report documents the method, software design,
+experimental evidence, testing and limitations using saved project artifacts.
+%-------
+\clearpage
+
+\renewcommand{\contentsname}{\centering TABLE OF CONTENTS}  % Center the Table of Contents title
+\pagenumbering{roman}
+\tableofcontents
+\vspace{-0.7cm}
+
+\clearpage
+\section*{\centering LIST OF FIGURES}
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\makeatletter\@starttoc{lof}\makeatother
+\vspace{0.5cm}
+\section*{\centering LIST OF TABLES}
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\makeatletter\@starttoc{lot}\makeatother
+\vspace{0.7cm}
+\section*{Abbreviations}
+\addcontentsline{toc}{chapter}{\textbf{ABBREVIATIONS}}
+\vspace{0.3cm}
+\begin{tabular}{@{}lll@{}}
+QAS & -- & Quantum Architecture Search\\
+VQC & -- & Variational Quantum Classifier\\
+PCA & -- & Principal Component Analysis\\
+NISQ & -- & Noisy Intermediate-Scale Quantum\\
+CX & -- & Controlled-NOT gate\\
+SVM & -- & Support Vector Machine\\
+MLP & -- & Multilayer Perceptron\\
+COBYLA & -- & Constrained Optimization by Linear Approximation\\
+QML & -- & Quantum Machine Learning
+\end{tabular}
+
+% Reset to Arabic page numbering
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Chapters with Inputs
+\chapter{INTRODUCTION}
+\input{chapters/chapter1}
+
+\chapter{LITERATURE REVIEW}
+\input{chapters/chapter2}
+
+\chapter{SYSTEM SPECIFICATIONS}
+\input{chapters/chapter3}
+
+\chapter{SYSTEM DESIGN}
+\input{chapters/chapter4} 
+
+\chapter{SYSTEM IMPLEMENTATION}
+\input{chapters/chapter5}
+
+\chapter{SYSTEM TESTING}
+\input{chapters/chapter6}
+
+\chapter{RESULTS AND ANALYSIS}
+\input{chapters/chapter7}
+
+\chapter{CONCLUSION AND FUTURE SCOPE}
+\input{chapters/conclusion}
+
+% Appendix Section
+%\appendix
+%\chapter{Title of Appendix (if not applicable, you may remove this}
+%\input{chapters/appendix}
+
+\newpage
+
+% References Section
+\renewcommand{\bibname}{References}
+\bibliographystyle{ieeetr}
+\addcontentsline{toc}{chapter}{REFERENCES}
+\bibliography{mybib}
+
+\end{document}
