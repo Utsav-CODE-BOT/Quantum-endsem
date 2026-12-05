@@ -42,10 +42,13 @@
 - **Slide 6:** Deleted `Picture 2` and legacy overlapping shapes; built 6 native editable stage cards (`1. Fashion-MNIST Dataset` through `6. Final Held-Out Evaluation`), directional connectors, iteration loop indicator, and bottom formula summary bar with **`F(A) = 0.50 × Accuracy − 0.30 × Complexity + 0.20 × Robustness`** and `C(A) = 0.5 × [min(depth/50, 1) + min(CX/30, 1)]`, `RY` angle encoding, `~66.14%` training PCA variance, held-out test separation, and `arch_4169ee9360` summary.
 - **Slide 8 (`2026-12-05` update):** Updated Verification row to **`178 passing pytest tests; ArchitectureSpace & UI checks`**.
 - **Slides 10 & 11:** Regenerated 300 DPI Times New Roman charts (`slide10_benchmark.png`, `slide11_noise.png`) placed neatly beside aligned tables (`100%, 100%, 40%, 99%, 95%, 92%, 90%` and `Ideal/Low/Medium/High: 95/93/95/95% vs. 90/89/90/89%`) with `EXP-BENCH-20261120` / `EXP-NOISE-20261120` metadata and finite-shot Qiskit Aer caveats. Slide 10 callout updated (`2026-12-05`) with Fixed Shallow VQC dominance (`99%, 3 CX`) and MLP diagnostic (`max_iter=300` on `[0, π]` vs. `100%` with `StandardScaler`).
-- **Slide 12:** Calibrated innovation bullets to state `83.33%` CX reduction (`6 → 1`, `37 vs. 34` logical gates) against Fixed Standard VQC and Fixed Shallow VQC (`99%`, `3 CX`, `0.1100 vs. ~0.1167`), plus (`2026-12-05`) 5-seed Random Search vs. EA (`0.6529 ± 0.0107` vs. `0.6366 ± 0.0220`, `5/5` RS wins), `COBYLA maxiter=75` (`Deep VQC 92%→100%`), `opt_level=3` transpilation (`1` CX vs. `37–58` CX), and `Class 0 vs. 6` (`81%` RBF SVM, `68–69%` QAS).
-- **Slide 13 (`2026-12-05` update):** Reconciled Limitations & Future Work to list post-audit completed hardening (`ArchitectureSpace` guards, 5-seed RS vs. EA, MLP diagnostics, `178` tests & `9/9` UI pages) vs. remaining hardware and scaling limits.
-- **Slide 14:** Added `Du, Y. et al. (2022)` citation (`npj Quantum Information, 8, 62`).
-- **Slides 1–15:** Verified all 15 speaker notes remain complete and aligned with slide updates; exported PDF directly via Microsoft PowerPoint COM (`15` pages).
+- **Slide 12 (new, `2026-12-05`):** Dedicated **Controlled MLP Baseline Diagnostic (5-Seed Study)** slide with `mlp_training_curves.png` and 3 bullets (`0/5` convergence at `max_iter=300` on `[0, π]`, `100%` recovery via `StandardScaler` at `25` params, `99.6%–100%` Tuned MLPs).
+- **Slide 13 (new, `2026-12-05`):** Dedicated **Evolutionary vs. Random Search & Resource Dominance** slide with `search_comparison.png` and 3 bullets (`5/5` Random Search wins at `budget=9`, `1/5` EA post-Gen-1 improvement, Fixed Shallow VQC `99%` dominance over `arch_4169ee9360`).
+- **Slide 14 (new, `2026-12-05`):** Dedicated **Scientific Extensions: Budget, Transpilation & Class 0 vs. 6** slide with `scientific_extensions.png` and 4 bullets (COBYLA `maxiter=75` `92%→100%`, ablation CX `8–15 → 0–1`, `opt_level=3` transpilation `1` CX vs. `37–58`, Class 0 vs. 6 `81%` RBF SVM / `68–69%` QAS).
+- **Slide 15 (was Slide 12):** Calibrated innovation bullets to state `83.33%` CX reduction (`6 → 1`, `37 vs. 34` logical gates) against Fixed Standard VQC and Fixed Shallow VQC (`99%`, `3 CX`, `0.1100 vs. ~0.1167`), plus 5-seed RS vs. EA, `COBYLA maxiter=75`, `opt_level=3` transpilation, and `Class 0 vs. 6`.
+- **Slide 16 (was Slide 13):** Reconciled Limitations & Future Work to list post-audit completed hardening (`ArchitectureSpace` guards, 5-seed RS vs. EA, MLP diagnostics, `178` tests & `9/9` UI pages) vs. remaining hardware and scaling limits.
+- **Slide 17 (was Slide 14):** Added `Du, Y. et al. (2022)` and `Pedregosa, F. et al. (2011)` (`scikit-learn`) citations plus updated `Quantum-endsem` audit link.
+- **Slides 1–18:** Verified all 18 slide numbers, visual layout (via rendered slide PNGs), and 18 speaker notes; exported PDF directly via Microsoft PowerPoint COM (**18 pages**).
 
 ### B. University Report (`Team21_QCA_ProjectReport.pdf` & `Team21_QCA_ProjectReport_Overleaf.zip`)
 - Restored canonical entrypoint filename `ProjectReport(AID).tex` matching the Amrita template, preserving all three exact member names, `BL.AI.U4AID*` IDs, A4 12pt `report` class, `0.8in` margins, and `\onehalfspacing`.
@@ -93,7 +96,7 @@
 - **`Team21_QCA_ProjectReport_Overleaf.zip`:** Clean source archive (`23` source files including new figures, `1,662,767 bytes`).
 - **`Team21_QCA_IEEE_Paper.pdf`:** Compiled cleanly (`ExitCode: 0`), **6 pages** (`1,124,024 bytes`).
 - **`Team21_QCA_IEEE_Paper_Source.zip`:** Clean source archive (`10` source files including `fig_rs_vs_ea.png` & `fig_extensions.png`, `945,841 bytes`).
-- **`Team21_QCA_Final_Presentation.pdf`:** Exported via PowerPoint COM (**15 pages**, `330,398 bytes`), matching `.pptx` (`361,327 bytes`).
+- **`Team21_QCA_Final_Presentation.pdf`:** Exported via PowerPoint COM (**18 pages**, `807,145 bytes`), matching `.pptx` (`874,553 bytes`).
 
 ---
 
@@ -101,8 +104,8 @@
 
 | File in `presentables1\` | Size (bytes) | Count | Target Range |
 |---|---:|---|---|
-| `Team21_QCA_Final_Presentation.pptx` | 361,327 | 15 slides | Exactly 15 slides |
-| `Team21_QCA_Final_Presentation.pdf` | 330,398 | 15 pages | Matches PPTX |
+| `Team21_QCA_Final_Presentation.pptx` | 874,553 | 18 slides | Requested 18 slides |
+| `Team21_QCA_Final_Presentation.pdf` | 807,145 | 18 pages | Matches PPTX |
 | `Team21_QCA_ProjectReport.pdf` | 1,118,596 | 25 pages (front + i–v + 1–18) | 15–25 pages |
 | `Team21_QCA_ProjectReport_Overleaf.zip` | 1,662,767 | 23 source files | Clean Overleaf ZIP |
 | `Team21_QCA_IEEE_Paper.pdf` | 1,124,024 | 6 pages | 5–7 pages |

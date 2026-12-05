@@ -1,6 +1,6 @@
 # Document & Presentables Update Checklist (Phase 14)
 
-**Status:** **APPLIED** — All recommended post-audit updates have been integrated cleanly into `presentables1/` (`Team21_QCA_Final_Presentation.pptx`/`.pdf` at **15 slides**, `Team21_QCA_IEEE_Paper.pdf` + `Source.zip` at **6 pages**, and `Team21_QCA_ProjectReport.pdf` + `Overleaf.zip` at **25 pages**), while preserving all historical `experiments/results/` baseline JSONs/checkpoints intact.
+**Status:** **APPLIED** — All recommended post-audit updates have been integrated cleanly into `presentables1/` (`Team21_QCA_Final_Presentation.pptx`/`.pdf` expanded to **18 slides** with dedicated diagnostic & extension slides, `Team21_QCA_IEEE_Paper.pdf` + `Source.zip` at **6 pages**, and `Team21_QCA_ProjectReport.pdf` + `Overleaf.zip` at **25 pages**), while preserving all historical `experiments/results/` baseline JSONs/checkpoints intact.
 
 If you decide to incorporate the post-audit experimental improvements into `presentables1/` while preserving template limits (**15 slides** for PPTX, **`<= 25` pages** for the AID Project Report, **`5–7` pages** for the IEEE Paper):
 
