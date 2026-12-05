@@ -21,7 +21,6 @@ from ui.utils.validation import validate_architecture_params
 
 st.set_page_config(
     page_title="Quantum Circuit Lab | Quantum Architecture Optimizer",
-    page_icon="⚡",
     layout="wide",
 )
 
@@ -34,24 +33,29 @@ if css_path.exists():
 init_session_state()
 render_sidebar()
 
-st.title("⚡ Quantum Circuit Lab")
 st.markdown(
-    "Design, compile, and analyze **Variational Quantum Classifier (VQC)** circuits. "
-    "All circuits are compiled in real time using the project's native Qiskit backend, extracting exact "
-    "decomposed depth, gate distributions, and trainable parameter counts."
+    """
+    <div class="page-header">
+        <span class="page-eyebrow">Circuit Synthesis</span>
+        <h1 class="page-title">Quantum Circuit Lab</h1>
+        <p class="page-subtitle">
+            Design, compile, and inspect Variational Quantum Classifier (VQC) ansatze using
+            Qiskit to extract circuit depth, gate counts, and trainable parameters.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
-st.markdown("---")
-
 # Canonical Architectures Quick-Loader
-st.subheader("📚 Quick-Load Canonical Architectures")
+st.subheader("Canonical Presets")
 canon_archs = CircuitService.get_canonical_architectures()
 cols_btn = st.columns(len(canon_archs))
 
 selected_preset = None
 for col, (name, cfg) in zip(cols_btn, canon_archs.items()):
     with col:
-        if st.button(f"Load {name}", key=f"btn_{name}"):
+        if st.button(f"Load {name}", key=f"btn_{name}", use_container_width=True):
             selected_preset = cfg
             st.session_state["selected_architecture"] = cfg
 
@@ -59,7 +63,7 @@ for col, (name, cfg) in zip(cols_btn, canon_archs.items()):
 current_cfg = st.session_state.get("selected_architecture") or canon_archs["Search-Optimized (arch_6327d7bcb8)"]
 
 st.markdown("---")
-st.subheader("🛠️ Architecture Parameter Configuration")
+st.subheader("Architecture Configuration")
 
 col_cfg1, col_cfg2, col_cfg3 = st.columns(3)
 
@@ -126,9 +130,8 @@ else:
 
     st.markdown(
         f"""
-        <div style="background: #111827; border: 1px solid #1f293d; border-radius: 6px; padding: 0.6rem 1rem; margin: 0.8rem 0;">
-            <span style="color: #94a3b8; font-size: 0.8rem;">Deterministic Architecture ID:</span>
-            <code style="color: #38bdf8; font-size: 0.95rem; margin-left: 0.5rem; font-weight: 700;">{arch_config.arch_id}</code>
+        <div class="meta-pill" style="margin: 0.75rem 0 1rem 0;">
+            Deterministic Architecture ID: <strong>{arch_config.arch_id}</strong>
         </div>
         """,
         unsafe_allow_html=True,
@@ -138,9 +141,9 @@ else:
     with st.spinner("Compiling Qiskit quantum circuit..."):
         circuit, metadata = CircuitService.compile_from_config(arch_config)
 
-    st.subheader("📐 Compiled Quantum Circuit Diagram")
+    st.subheader("Compiled Quantum Circuit")
     render_circuit_component(circuit, metadata, key_prefix="lab")
 
     # Detailed Gate Breakdown Table
-    with st.expander("🔍 Detailed Gate Distribution Breakdown"):
+    with st.expander("Detailed Gate Distribution Breakdown"):
         st.json(metadata.to_dict())

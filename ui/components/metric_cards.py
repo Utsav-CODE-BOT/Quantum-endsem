@@ -12,14 +12,14 @@ def render_metric_card(
     delta_type: str = "neutral",
     icon: str | None = None,
 ) -> None:
-    """Render a single dark-themed research KPI card.
+    """Render a clean light-theme research KPI card.
 
     Args:
         title: Card header (e.g. "Best Test Accuracy").
         value: Main numeric/string metric value (e.g. "96.00%").
         delta: Optional secondary label or delta comparison (e.g. "+1.00% vs baseline").
         delta_type: 'positive' (green), 'negative' (red), or 'neutral' (slate).
-        icon: Optional leading emoji or symbol icon displayed with the card title.
+        icon: Optional prefix kept for API backwards compatibility.
     """
     display_title = f"{icon} {title}" if icon else title
     delta_html = ""

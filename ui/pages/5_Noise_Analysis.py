@@ -23,7 +23,6 @@ from ui.utils.state import init_session_state
 
 st.set_page_config(
     page_title="Noise Analysis | Quantum Architecture Optimizer",
-    page_icon="📡",
     layout="wide",
 )
 
@@ -36,16 +35,22 @@ if css_path.exists():
 init_session_state()
 render_sidebar()
 
-st.title("📡 Quantum Hardware Noise Analysis")
 st.markdown(
-    "Evaluate candidate VQC architectures under simulated quantum hardware errors using "
-    "**Qiskit Aer's density matrix backend** with depolarizing gate errors and measurement readout bit-flips."
+    """
+    <div class="page-header">
+        <span class="page-eyebrow">NISQ Simulation</span>
+        <h1 class="page-title">Quantum Hardware Noise Analysis</h1>
+        <p class="page-subtitle">
+            Evaluate VQC architectures under simulated depolarizing gate errors and readout bit-flips
+            via the Qiskit Aer density-matrix backend.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
 
-st.markdown("---")
-
 # Standard Noise Tiers Description
-st.subheader("⚙️ Standard NISQ Noise Regimes")
+st.subheader("Standard NISQ Noise Regimes")
 tiers = NoiseService.get_canonical_tiers()
 
 tier_cols = st.columns(3)
@@ -53,13 +58,13 @@ for col, (t_name, t_cfg) in zip(tier_cols, tiers.items()):
     with col:
         st.markdown(
             f"""
-            <div style="background: #131c31; border: 1px solid #1e293b; border-radius: 8px; padding: 1rem;">
-                <div style="color: #38bdf8; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">{t_name}</div>
-                <div style="font-size: 0.8rem; color: #94a3b8; font-family: monospace; line-height: 1.6;">
-                    1-Qubit Error (p<sub>1q</sub>): <strong>{t_cfg.single_qubit_error*100:.2f}%</strong><br>
-                    2-Qubit Error (p<sub>2q</sub>): <strong>{t_cfg.two_qubit_error*100:.2f}%</strong><br>
-                    Readout Error (p<sub>meas</sub>): <strong>{t_cfg.measurement_error*100:.2f}%</strong><br>
-                    Shots: <strong>{t_cfg.shots:,}</strong>
+            <div class="surface-card">
+                <div style="color: #2563EB; font-weight: 600; font-size: 0.98rem; margin-bottom: 0.45rem;">{t_name}</div>
+                <div style="font-size: 0.8rem; color: #475569; font-family: var(--font-mono); line-height: 1.65;">
+                    1-Qubit Error (p<sub>1q</sub>): <strong style="color:#0F172A;">{t_cfg.single_qubit_error*100:.2f}%</strong><br>
+                    2-Qubit Error (p<sub>2q</sub>): <strong style="color:#0F172A;">{t_cfg.two_qubit_error*100:.2f}%</strong><br>
+                    Readout Error (p<sub>meas</sub>): <strong style="color:#0F172A;">{t_cfg.measurement_error*100:.2f}%</strong><br>
+                    Shots: <strong style="color:#0F172A;">{t_cfg.shots:,}</strong>
                 </div>
             </div>
             """,
@@ -69,7 +74,7 @@ for col, (t_name, t_cfg) in zip(tier_cols, tiers.items()):
 st.markdown("---")
 
 # Section 1: Saved Benchmark Noise Trajectory
-st.subheader("📈 Noise Degradation & Accuracy Retention")
+st.subheader("Noise Degradation & Accuracy Retention")
 
 saved_noise = NoiseService.load_saved_results()
 if saved_noise:
@@ -77,10 +82,10 @@ if saved_noise:
     st.plotly_chart(fig_noise, use_container_width=True)
 
     # Summary Comparison Table
-    st.markdown("### 📋 Empirical Noise Benchmark Table")
+    st.markdown('<h3 class="section-title" style="margin: 1rem 0 0.65rem 0;">Empirical Noise Benchmark Table</h3>', unsafe_allow_html=True)
 
     rows = []
-    for model_key, label in [("baseline", "Baseline VQC (Depth 12, 6 CX)"), ("optimized", "Search-Optimized (Depth 5, 0 CX)")]:
+    for model_key, label in [("baseline", "Fixed Standard VQC (Depth 12, 6 CX)"), ("optimized", "Search-Optimized (Depth 10, 1 CX)")]:
         for r in saved_noise.get("benchmarks", {}).get(model_key, []):
             cfg = r["noise_config"]
             ideal_acc = r["ideal_metrics"]["accuracy"]
@@ -109,7 +114,7 @@ if saved_noise:
 st.markdown("---")
 
 # Section 2: Interactive Real-Time Noise Evaluator
-st.subheader("🧪 Run Live Noise Experiment on Custom Architecture")
+st.subheader("Live Noise Experiment on Custom Architecture")
 
 col_eval1, col_eval2 = st.columns([1, 2])
 
@@ -123,7 +128,7 @@ with col_eval1:
 
     eval_maxiter = st.slider("Training Iterations (COBYLA)", 10, 35, 20, 5)
 
-    run_btn = st.button("⚡ Execute Live Noise Evaluation", type="primary", use_container_width=True)
+    run_btn = st.button("Execute Live Noise Evaluation", type="primary", use_container_width=True)
 
 with col_eval2:
     if run_btn:

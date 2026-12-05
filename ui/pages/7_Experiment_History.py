@@ -21,7 +21,6 @@ from ui.utils.state import init_session_state
 
 st.set_page_config(
     page_title="Experiment History | Quantum Architecture Optimizer",
-    page_icon="📁",
     layout="wide",
 )
 
@@ -34,13 +33,18 @@ if css_path.exists():
 init_session_state()
 render_sidebar()
 
-st.title("📁 Research Experiment Archive")
 st.markdown(
-    "Inspect, filter, compare, and export historically persisted experimental results, "
-    "model configurations, and quantum circuit evaluation logs."
+    """
+    <div class="page-header">
+        <span class="page-eyebrow">Audit &amp; Persistence</span>
+        <h1 class="page-title">Experiment Archive</h1>
+        <p class="page-subtitle">
+            Search, filter, compare, and export persisted experiment runs, configurations, and circuit metrics.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
-
-st.markdown("---")
 
 experiments = ExperimentService.list_saved_experiments()
 
@@ -69,7 +73,7 @@ else:
         st.markdown("<div style='height: 1.7rem;'></div>", unsafe_allow_html=True)
         csv_data = ExperimentService.export_records_to_csv(filtered_exps)
         st.download_button(
-            label="⬇️ Export Table (CSV)",
+            label="Export Table (CSV)",
             data=csv_data,
             file_name="quantum_experiments_summary.csv",
             mime="text/csv",
@@ -77,21 +81,21 @@ else:
         )
 
     # 2. Summary Table
-    st.subheader(f"📋 Persisted Runs ({len(filtered_exps)} of {len(experiments)})")
+    st.subheader(f"Persisted Runs ({len(filtered_exps)} of {len(experiments)})")
 
     table_data = []
     for e in filtered_exps:
         table_data.append({
-            "Experiment ID": e["experiment_id"],
-            "Title": e["title"],
-            "Category": e["category"],
-            "Timestamp": e["timestamp"],
+            "Experiment ID": str(e["experiment_id"]),
+            "Title": str(e["title"]),
+            "Category": str(e["category"]),
+            "Timestamp": str(e["timestamp"]),
             "Val Acc": format_percentage(e["val_accuracy"]),
             "Test Acc": format_percentage(e["test_accuracy"]),
-            "Depth": e["circuit_depth"] if e["circuit_depth"] is not None else "—",
-            "Parameters": e["parameters"] if e["parameters"] is not None else "—",
+            "Depth": str(e["circuit_depth"]) if e["circuit_depth"] is not None else "—",
+            "Parameters": str(e["parameters"]) if e["parameters"] is not None else "—",
             "Runtime": format_time(e["runtime_seconds"]),
-            "Status": e["status"],
+            "Status": str(e["status"]),
         })
 
     df = pd.DataFrame(table_data)
@@ -100,7 +104,7 @@ else:
     st.markdown("---")
 
     # 3. Experiment Detail Inspector
-    st.subheader("🔍 Experiment Payload Inspector")
+    st.subheader("Experiment Payload Inspector")
 
     exp_options = {e["experiment_id"]: e for e in filtered_exps}
     selected_id = st.selectbox("Select Experiment to Inspect Details", list(exp_options.keys()))
@@ -115,7 +119,7 @@ else:
             st.markdown(f"**File Location:** `{exp_meta['file_path']}`")
             st.markdown(f"**Last Modified:** `{exp_meta['timestamp']}`")
             st.download_button(
-                label="⬇️ Download Raw JSON",
+                label="Download Raw JSON",
                 data=json.dumps(raw_payload, indent=2),
                 file_name=f"{selected_id}.json",
                 mime="application/json",

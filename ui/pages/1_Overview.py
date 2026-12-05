@@ -31,12 +31,11 @@ from ui.utils.state import init_session_state
 
 st.set_page_config(
     page_title="Overview | Quantum Architecture Optimizer",
-    page_icon="⚛️",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Apply global dark styling
+# Apply global light theme stylesheet
 css_path = Path(__file__).resolve().parent.parent / "styles" / "theme.css"
 if css_path.exists():
     with open(css_path, "r", encoding="utf-8") as f:
@@ -48,30 +47,28 @@ render_sidebar()
 # Page Header
 st.markdown(
     """
-    <div style="margin-bottom: 1.25rem;">
-        <h1 style="color: #f8fafc; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.2rem;">
-            ⚛️ Quantum Architecture Optimizer
-        </h1>
-        <div style="font-size: 1.05rem; color: #94a3b8; font-weight: 500;">
-            Self-Adaptive Quantum Neural Networks with Resource-Aware Architecture Optimization
-        </div>
+    <div class="page-header">
+        <span class="page-eyebrow">Executive Summary</span>
+        <h1 class="page-title">Overview Dashboard</h1>
+        <p class="page-subtitle">
+            Empirical performance, circuit resource efficiency, and simulated noise resilience
+            for the standardized benchmark and search-selected VQC architecture.
+        </p>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
 # Live System & Evidence Verification Bar
-# 1. Framework version detected
 try:
     import qiskit
     import qiskit_aer
     framework_text = f"Qiskit {qiskit.__version__} · Aer {qiskit_aer.__version__}"
-    framework_icon = "🟢"
+    framework_dot = "ready"
 except Exception:
     framework_text = "Detection Failed"
-    framework_icon = "🔴"
+    framework_dot = "danger"
 
-# 2. Dataset files found
 data_path = PROJECT_ROOT / "data" / "processed" / "fashion_mnist_quantum_ready.npz"
 if data_path.exists():
     try:
@@ -79,16 +76,15 @@ if data_path.exists():
         n_train = len(npz["X_train"])
         n_val = len(npz["X_val"])
         n_test = len(npz["X_test"])
-        dataset_text = f"Found ({n_train}t/{n_val}v/{n_test}te)"
-        dataset_icon = "🟢"
+        dataset_text = f"Ready ({n_train} / {n_val} / {n_test})"
+        dataset_dot = "ready"
     except Exception:
         dataset_text = "Corrupt NPZ"
-        dataset_icon = "🔴"
+        dataset_dot = "danger"
 else:
     dataset_text = "Missing NPZ"
-    dataset_icon = "🔴"
+    dataset_dot = "danger"
 
-# 3. Preprocessing metadata validated
 meta_path = PROJECT_ROOT / "data" / "metadata" / "preprocessing_metadata.json"
 if meta_path.exists():
     try:
@@ -97,19 +93,18 @@ if meta_path.exists():
         pca_dim = prep_meta.get("pca_components", prep_meta.get("n_components", 4))
         leakage_free = prep_meta.get("zero_data_leakage_enforced", True)
         if leakage_free and pca_dim == 4:
-            prep_text = f"Validated ({pca_dim} PCA, Zero-Leakage)"
-            prep_icon = "🟢"
+            prep_text = f"PCA k={pca_dim} (Zero-Leakage)"
+            prep_dot = "ready"
         else:
-            prep_text = "Metadata Check Failed"
-            prep_icon = "🟡"
+            prep_text = "Check Failed"
+            prep_dot = "warning"
     except Exception:
-        prep_text = "Metadata Parse Error"
-        prep_icon = "🔴"
+        prep_text = "Metadata Error"
+        prep_dot = "danger"
 else:
-    prep_text = "Metadata File Missing"
-    prep_icon = "🔴"
+    prep_text = "Metadata Missing"
+    prep_dot = "danger"
 
-# 4. Test suite status
 test_report_path = PROJECT_ROOT / "experiments" / "results" / "test_report.json"
 current_git_commit = ""
 try:
@@ -155,23 +150,22 @@ if test_report_path.exists():
 
         if rep_exit == 0 and rep_failed == 0:
             if not is_current and current_git_commit and rep_commit:
-                test_icon = "🟡"
-                test_text = f"Outdated ({rep_commit} vs {current_git_commit})"
+                test_dot = "warning"
+                test_text = f"Baseline ({rep_commit})"
             else:
                 commit_label = f" ({rep_commit})" if rep_commit and rep_commit != "unknown" else ""
-                test_icon = "🟢"
+                test_dot = "ready"
                 test_text = f"{rep_passed}/{rep_total} Passing{commit_label}"
         else:
-            test_icon = "🔴"
+            test_dot = "danger"
             test_text = f"{rep_failed} Failed"
     except Exception:
-        test_icon = "🔴"
-        test_text = "Report Parse Error"
+        test_dot = "danger"
+        test_text = "Report Error"
 else:
-    test_icon = "🟡"
-    test_text = "No Report (Run pytest)"
+    test_dot = "warning"
+    test_text = "No Report"
 
-# 5. Saved experiment results loaded
 results_dir = PROJECT_ROOT / "experiments" / "results"
 req_result_files = [
     results_dir / "best_architecture.json",
@@ -180,20 +174,28 @@ req_result_files = [
     results_dir / "baseline_vqc_results.json",
 ]
 found_res_cnt = sum(1 for p in req_result_files if p.exists())
-results_icon = "🟢" if found_res_cnt == len(req_result_files) else "🟡"
-results_text = f"Loaded ({found_res_cnt}/{len(req_result_files)} Files)"
+results_dot = "ready" if found_res_cnt == len(req_result_files) else "warning"
+results_text = f"{found_res_cnt}/{len(req_result_files)} Files"
 
-col_stat1, col_stat2, col_stat3, col_stat4, col_stat5 = st.columns(5)
-with col_stat1:
-    st.markdown(f"**Framework:** {framework_icon} `{framework_text}`")
-with col_stat2:
-    st.markdown(f"**Dataset Files:** {dataset_icon} `{dataset_text}`")
-with col_stat3:
-    st.markdown(f"**Preprocessing:** {prep_icon} `{prep_text}`")
-with col_stat4:
-    st.markdown(f"**Test Suite:** {test_icon} `{test_text}`")
-with col_stat5:
-    st.markdown(f"**Saved Results:** {results_icon} `{results_text}`")
+evidence_items = [
+    ("Framework", framework_text, framework_dot),
+    ("Dataset Files", dataset_text, dataset_dot),
+    ("Preprocessing", prep_text, prep_dot),
+    ("Archived Tests", test_text, test_dot),
+    ("Saved Results", results_text, results_dot),
+]
+stat_cols = st.columns(5)
+for col, (lbl, val, dot_cls) in zip(stat_cols, evidence_items):
+    with col:
+        st.markdown(
+            f"""
+            <div class="evidence-item">
+                <div class="evidence-label">{lbl}</div>
+                <div class="evidence-value"><span class="status-dot {dot_cls}"></span><span>{val}</span></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 st.markdown("---")
 
@@ -301,13 +303,9 @@ else:
 # Row 1: KPI Cards
 st.markdown(
     f"""
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; margin-bottom: 0.85rem;">
-        <h3 style="margin: 0; color: #f8fafc; font-size: 1.25rem; font-weight: 700;">
-            📊 Reported Empirical Performance & Resource Metrics
-        </h3>
-        <div style="background: #1e293b; border: 1px solid #334155; border-radius: 6px; padding: 4px 12px; font-family: monospace; font-size: 0.85rem; color: #38bdf8;">
-            Experiment Run ID: <b>{exp_run_id}</b>
-        </div>
+    <div class="section-header-row">
+        <h3 class="section-title">Empirical Performance & Resource Metrics</h3>
+        <div class="meta-pill">Experiment Run ID: <strong>{exp_run_id}</strong></div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -398,7 +396,7 @@ cards_row_2 = [
 
 render_kpi_grid_row(cards_row_2)
 
-st.markdown("### 🔬 Automated Research Pipeline")
+st.markdown('<h3 class="section-title" style="margin-top: 1.25rem;">Automated Research Pipeline</h3>', unsafe_allow_html=True)
 st.markdown(
     """
     <div class="pipeline-flow">

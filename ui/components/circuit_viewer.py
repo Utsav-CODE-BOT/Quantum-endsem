@@ -57,7 +57,7 @@ def render_circuit_component(
     try:
         png_bytes = CircuitService.export_circuit_png_bytes(circuit)
         st.download_button(
-            label="⬇️ Download Circuit Diagram (PNG, 200 DPI)",
+            label="Download Circuit Diagram (PNG, 200 DPI)",
             data=png_bytes,
             file_name=f"{circuit.name or 'quantum_circuit'}.png",
             mime="image/png",

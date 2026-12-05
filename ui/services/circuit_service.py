@@ -43,12 +43,12 @@ class CircuitService:
                 output="mpl",
                 scale=scale,
                 style={
-                    "backgroundcolor": "#0d1322",
-                    "linecolor": "#94a3b8",
-                    "textcolor": "#f8fafc",
-                    "gatetextcolor": "#0f172a",
-                    "gatefacecolor": "#818cf8",
-                    "barrierfacecolor": "#334155",
+                    "backgroundcolor": "#FFFFFF",
+                    "linecolor": "#475569",
+                    "textcolor": "#0F172A",
+                    "gatetextcolor": "#0F172A",
+                    "gatefacecolor": "#DBEAFE",
+                    "barrierfacecolor": "#E2E8F0",
                 },
             )
             return fig
@@ -58,15 +58,15 @@ class CircuitService:
             lines = text_rep.split("\n")
             max_len = max(len(l) for l in lines) if lines else 40
             fig, ax = plt.subplots(figsize=(max(8, max_len * 0.12), max(3.5, len(lines) * 0.35)))
-            fig.patch.set_facecolor("#0d1322")
-            ax.set_facecolor("#0d1322")
+            fig.patch.set_facecolor("#FFFFFF")
+            ax.set_facecolor("#F8FAFC")
             ax.text(
                 0.02,
                 0.95,
                 text_rep,
                 family="monospace",
                 fontsize=9,
-                color="#38bdf8",
+                color="#0F172A",
                 verticalalignment="top",
                 transform=ax.transAxes,
             )

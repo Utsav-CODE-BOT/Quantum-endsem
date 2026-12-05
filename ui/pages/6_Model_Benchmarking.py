@@ -22,7 +22,6 @@ from ui.utils.state import init_session_state
 
 st.set_page_config(
     page_title="Model Benchmarking | Quantum Architecture Optimizer",
-    page_icon="⚖️",
     layout="wide",
 )
 
@@ -35,25 +34,30 @@ if css_path.exists():
 init_session_state()
 render_sidebar()
 
-st.title("⚖️ Classical & Quantum Model Benchmarking")
-st.markdown(
-    "Standardized side-by-side performance evaluation comparing classical machine learning baselines "
-    "(Linear SVM, RBF SVM, MLP) against canonical fixed quantum circuits and the evolutionary search-optimized architecture."
-)
-
 st.markdown(
     """
-    <div class="warning-callout">
-        <strong>Scientific Rigor & Fair Comparison Statement:</strong> All models were evaluated on the identical 4-dimensional PCA feature
-        representations of Fashion-MNIST using strict zero-leakage partitions. Classical SVMs solve this subproblem in milliseconds
-        with 100% accuracy. The genuine research contribution of this project is <em>not</em> claiming quantum supremacy on toy datasets,
-        but demonstrating automated quantum circuit resource reduction under physical NISQ constraints.
+    <div class="page-header">
+        <span class="page-eyebrow">Comparative Evaluation</span>
+        <h1 class="page-title">Classical &amp; Quantum Model Benchmarking</h1>
+        <p class="page-subtitle">
+            Standardized comparison across classical baselines (Linear SVM, RBF SVM, MLP) and
+            fixed or search-selected 4-qubit Variational Quantum Classifiers.
+        </p>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-st.markdown("---")
+st.markdown(
+    """
+    <div class="warning-callout">
+        <strong>Fair Comparison Scope:</strong> All models use identical 4-dimensional training-fit PCA features
+        of Fashion-MNIST (0 vs. 9). Classical SVMs solve this pilot split with 100% accuracy; the focus of this study
+        is automated quantum resource–accuracy optimization under simulated NISQ constraints rather than quantum advantage.
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Load benchmark records
 records = BenchmarkService.get_records()
@@ -62,16 +66,16 @@ if not records:
     st.warning("No benchmark comparison records found. Run `scripts/run_benchmarks.py` to generate results.")
 else:
     # 1. Comparison Table
-    st.subheader("📋 Standardized Model Comparison Table")
+    st.subheader("Standardized Model Comparison Table")
 
     table_data = []
     for r in records:
         table_data.append({
-            "Model Name": r.get("model_name"),
-            "Category": r.get("category"),
+            "Model Name": str(r.get("model_name")),
+            "Category": str(r.get("category")),
             "Parameters": format_parameters(r.get("num_parameters")),
-            "Depth": r.get("circuit_depth") if r.get("circuit_depth") is not None else "—",
-            "2Q (CX) Gates": r.get("two_qubit_gates") if r.get("two_qubit_gates") is not None else "—",
+            "Depth": str(r.get("circuit_depth")) if r.get("circuit_depth") is not None else "—",
+            "2Q (CX) Gates": str(r.get("two_qubit_gates")) if r.get("two_qubit_gates") is not None else "—",
             "Val Acc": format_percentage(r.get("val_accuracy")),
             "Test Acc": format_percentage(r.get("test_accuracy")),
             "Test F1": format_percentage(r.get("test_f1")),
@@ -86,7 +90,7 @@ else:
     st.markdown("---")
 
     # 2. Comparative Visualizations
-    st.subheader("📊 Comparative Visualizations")
+    st.subheader("Comparative Visualizations")
 
     c_chart1, c_chart2 = st.columns(2)
 
@@ -103,24 +107,35 @@ else:
             depths = [r["circuit_depth"] for r in q_records]
             params = [r["num_parameters"] for r in q_records]
 
-            fig_comp.add_trace(go.Bar(x=q_names, y=depths, name="Circuit Depth", marker={"color": "#f59e0b"}))
-            fig_comp.add_trace(go.Bar(x=q_names, y=params, name="Trainable Parameters", marker={"color": "#8b5cf6"}))
+            fig_comp.add_trace(go.Bar(x=q_names, y=depths, name="Circuit Depth", marker={"color": "#2563EB"}))
+            fig_comp.add_trace(go.Bar(x=q_names, y=params, name="Trainable Parameters", marker={"color": "#64748B"}))
 
             fig_comp.update_layout(
-                title="<b>Quantum Resource Comparison: Depth vs Parameters</b>",
-                paper_bgcolor="#0e1526",
-                plot_bgcolor="#131c31",
-                font={"color": "#94a3b8"},
+                title={
+                    "text": "Quantum Resource Comparison: Depth vs Parameters",
+                    "font": {"size": 14, "color": "#0F172A", "family": "Inter, -apple-system, sans-serif"},
+                    "x": 0.01,
+                    "xanchor": "left",
+                },
+                paper_bgcolor="#FFFFFF",
+                plot_bgcolor="#FFFFFF",
+                font={"color": "#475569", "family": "Inter, -apple-system, sans-serif", "size": 11},
+                margin={"l": 52, "r": 20, "t": 48, "b": 46},
                 barmode="group",
-                legend={"bgcolor": "rgba(19, 28, 49, 0.8)", "font": {"color": "#f8fafc"}},
-                xaxis={"gridcolor": "#1e293b"},
-                yaxis={"gridcolor": "#1e293b", "title": "Resource Count"},
+                legend={
+                    "bgcolor": "rgba(248, 250, 252, 0.92)",
+                    "bordercolor": "#E2E8F0",
+                    "borderwidth": 1,
+                    "font": {"color": "#334155", "size": 10},
+                },
+                xaxis={"gridcolor": "#F1F5F9", "linecolor": "#CBD5E1"},
+                yaxis={"gridcolor": "#E2E8F0", "linecolor": "#CBD5E1", "title": "Resource Count"},
             )
             st.plotly_chart(fig_comp, use_container_width=True)
 
     # 3. Depth Degradation & Trainability Analysis
     st.markdown("---")
-    st.subheader("📉 Circuit Depth vs Trainability Trade-off")
+    st.subheader("Circuit Depth vs Trainability Trade-off")
 
     st.markdown(
         """

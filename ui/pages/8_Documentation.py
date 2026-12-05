@@ -19,12 +19,11 @@ from ui.utils.state import init_session_state
 
 st.set_page_config(
     page_title="Documentation | Quantum Architecture Optimizer",
-    page_icon="📚",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Apply dark theme stylesheet
+# Apply light theme stylesheet
 css_path = Path(__file__).resolve().parent.parent / "styles" / "theme.css"
 if css_path.exists():
     with open(css_path, "r", encoding="utf-8") as f:
@@ -36,13 +35,12 @@ render_sidebar()
 # Header
 st.markdown(
     """
-    <div style="margin-bottom: 1.25rem;">
-        <h1 style="color: #f8fafc; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.2rem;">
-            📚 Research Documentation & System Specifications
-        </h1>
-        <div style="font-size: 1.05rem; color: #94a3b8; font-weight: 500;">
-            Interactive technical specifications, theoretical formulations, empirical findings, and operational guides
-        </div>
+    <div class="page-header">
+        <span class="page-eyebrow">Knowledge Base</span>
+        <h1 class="page-title">Research Documentation &amp; System Specifications</h1>
+        <p class="page-subtitle">
+            Technical specifications, mathematical formulations, empirical findings, and operational guides.
+        </p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -56,62 +54,50 @@ DOCUMENTS = {
     "System Architecture": {
         "path": workspace_root / "docs" / "architecture.md",
         "description": "Component boundaries, data flow pipelines, quantum circuit factory, and evolutionary search contracts.",
-        "icon": "🏗️",
     },
     "Theoretical Methodology": {
         "path": workspace_root / "docs" / "methodology.md",
         "description": "Mathematical formulations for quantum encoding, ansatz definitions, COBYLA optimization, and multi-objective fitness.",
-        "icon": "📐",
     },
     "Experimental Protocol": {
         "path": workspace_root / "docs" / "experiment_protocol.md",
         "description": "Zero-data-leakage PCA procedures, stratified splitting, evaluation metrics, and reproducibility guarantees.",
-        "icon": "🧪",
     },
     "NISQ Limitations & Considerations": {
         "path": workspace_root / "docs" / "limitations.md",
         "description": "Barren plateau considerations, two-qubit gate noise scaling, simulator constraints, and scalability analysis.",
-        "icon": "⚠️",
     },
     "Empirical Research Report": {
         "path": workspace_root / "experiments" / "results" / "RESEARCH_REPORT.md",
         "description": "Final experimental findings, baseline comparisons, noise resilience profiles, and ablation study conclusions.",
-        "icon": "📊",
     },
     "Phase 13 Backend Audit": {
         "path": workspace_root / "docs" / "PHASE_13_BACKEND_AUDIT.md",
         "description": "Audit of all existing Python modules, model interfaces, data artifacts, and runtime benchmarks.",
-        "icon": "🔍",
     },
     "Phase 13 Implementation Plan": {
         "path": workspace_root / "docs" / "PHASE_13_IMPLEMENTATION_PLAN.md",
         "description": "Architectural design, service adapter layers, and implementation blueprint for the Research Dashboard.",
-        "icon": "🗺️",
     },
     "Framework User Guide": {
         "path": workspace_root / "docs" / "user_guide.md",
         "description": "CLI command-line usage, pipeline execution steps, and hyperparameter customization options.",
-        "icon": "📖",
     },
     "Installation & Environment": {
         "path": workspace_root / "docs" / "installation.md",
         "description": "Python virtual environment setup, pinned dependency installation, and verification commands.",
-        "icon": "⚙️",
     },
     "Architecture Decisions Log": {
         "path": workspace_root / "docs" / "ARCHITECTURE_DECISIONS.md",
         "description": "Chronological decision records (ADR 001 - 015) for technology stack, quantum primitives, and fitness weights.",
-        "icon": "📑",
     },
     "Development Progress Tracker": {
         "path": workspace_root / "docs" / "DEVELOPMENT_PROGRESS.md",
         "description": "Milestone-by-milestone progress, empirical benchmark log, and phase completion checklist across all 13 phases.",
-        "icon": "📈",
     },
     "Phase 0 Technical Assessment": {
         "path": workspace_root / "docs" / "PHASE_0_TECHNICAL_ASSESSMENT.md",
         "description": "Comprehensive initial feasibility assessment, resource budgets, risk mitigation, and mathematical roadmap.",
-        "icon": "📋",
     },
 }
 
@@ -123,7 +109,6 @@ with col_select:
         "Select Document to Read:",
         options=list(DOCUMENTS.keys()),
         index=0,
-        format_func=lambda x: f"{DOCUMENTS[x]['icon']}  {x}",
     )
 
 selected_info = DOCUMENTS[selected_doc_name]
@@ -136,9 +121,10 @@ with col_meta:
         modified_time = datetime.datetime.fromtimestamp(stat.st_mtime).strftime("%Y-%m-%d %H:%M")
         st.markdown(
             f"""
-            <div style="background-color: #131c31; border: 1px solid #1e293b; border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.85rem; color: #94a3b8; margin-top: 1.5rem;">
-                <span style="color: #06b6d4; font-weight: 600;">Size:</span> {file_size_kb:.1f} KB &nbsp;|&nbsp; 
-                <span style="color: #06b6d4; font-weight: 600;">Updated:</span> {modified_time}
+            <div class="meta-pill" style="margin-top: 1.7rem; width: 100%; justify-content: center;">
+                <span>Size: <strong>{file_size_kb:.1f} KB</strong></span>
+                <span>&middot;</span>
+                <span>Updated: <strong>{modified_time}</strong></span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -158,12 +144,12 @@ if doc_path.exists():
     with search_col:
         search_query = st.text_input(
             "Filter or Search within Document:",
-            placeholder="Type a keyword (e.g. 'Pareto', 'COBYLA', 'fidelity', 'CX gates')...",
+            placeholder="Type a keyword (e.g. 'COBYLA', 'PCA', 'CX gates')...",
         )
     with dl_col:
         st.markdown("<div style='height: 1.7rem;'></div>", unsafe_allow_html=True)
         st.download_button(
-            label="⬇️ Download Markdown",
+            label="Download Markdown",
             data=content,
             file_name=doc_path.name,
             mime="text/markdown",
@@ -184,22 +170,17 @@ if doc_path.exists():
             with st.expander("Search Results & Excerpts", expanded=True):
                 for lineno, line in matching_lines[:15]:
                     highlighted = line.replace(
-                        search_query, f"<mark style='background:#f59e0b; color:#0f172a; padding:0 3px; border-radius:2px;'>{search_query}</mark>"
+                        search_query, f"<mark style='background:#FEF3C7; color:#92400E; padding:0 3px; border-radius:2px;'>{search_query}</mark>"
                     )
                     st.markdown(
-                        f"<div style='font-family: monospace; font-size: 0.82rem; margin-bottom: 0.3rem;'><span style='color: #06b6d4;'>L{lineno}:</span> {highlighted}</div>",
+                        f"<div style='font-family: var(--font-mono); font-size: 0.82rem; margin-bottom: 0.3rem; color: #334155;'><span style='color: #2563EB; font-weight: 600;'>L{lineno}:</span> {highlighted}</div>",
                         unsafe_allow_html=True,
                     )
                 if len(matching_lines) > 15:
                     st.caption(f"... and {len(matching_lines) - 15} more matches.")
 
     # Render Main Content
-    st.markdown(
-        f"""
-        <div style="background-color: #0d1527; border: 1px solid #1e293b; border-radius: 10px; padding: 1.5rem 2rem; margin-top: 1rem;">
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown('<div class="doc-viewer-shell">', unsafe_allow_html=True)
     st.markdown(content)
     st.markdown("</div>", unsafe_allow_html=True)
 
@@ -212,7 +193,7 @@ st.markdown("---")
 col_ref, col_env = st.columns(2)
 
 with col_ref:
-    st.subheader("⚡ Quick CLI Commands Reference")
+    st.subheader("Quick CLI Commands Reference")
     st.markdown(
         """
 | Pipeline Task | Command | Description |
@@ -229,7 +210,7 @@ with col_ref:
     )
 
 with col_env:
-    st.subheader("🖥️ Environment & System Specifications")
+    st.subheader("Environment & System Specifications")
     st.markdown(
         f"""
 - **Python Version:** `{platform.python_version()}` (`{platform.python_implementation()}`)
