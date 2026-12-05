@@ -94,7 +94,9 @@ def pytest_sessionfinish(session, exitstatus):
         "status": "passed" if int(exitstatus) == 0 and failed == 0 and error == 0 else "failed",
     }
 
-    report_path = PROJECT_ROOT / "experiments" / "results" / "test_report.json"
+    import os
+    env_report = os.environ.get("QAS_TEST_REPORT_PATH")
+    report_path = Path(env_report) if env_report else (PROJECT_ROOT / "experiments" / "results" / "test_report.json")
     report_path.parent.mkdir(parents=True, exist_ok=True)
     try:
         with open(report_path, "w", encoding="utf-8") as f:

@@ -1,0 +1,560 @@
+{
+  "experiment_suite_id": "SCI-EXT-20261205-122557-b4a49a",
+  "extension_A_weight_sensitivity": {
+    "protocol_note": "Evaluated across unique maxiter=25 + Medium_Noise candidate pool using validation metrics only (no test-set selection).",
+    "weight_sensitivity": [
+      {
+        "configuration": "Original",
+        "weights": {
+          "w_perf": 0.5,
+          "w_comp": 0.3,
+          "w_rob": 0.2
+        },
+        "pool_size": 81,
+        "winning_arch_id": "arch_7055e3ef89",
+        "winning_config": {
+          "num_qubits": 4,
+          "num_layers": 1,
+          "rotation_gates": [
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "linear",
+          "entanglement_freq": 2,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_7055e3ef89"
+        },
+        "recomputed_fitness": 0.664902,
+        "val_accuracy": 0.9667,
+        "complexity_score": 0.05,
+        "robustness_score": 0.982759,
+        "cx_gates": 0,
+        "depth": 5
+      },
+      {
+        "configuration": "Accuracy focused",
+        "weights": {
+          "w_perf": 0.7,
+          "w_comp": 0.2,
+          "w_rob": 0.1
+        },
+        "pool_size": 81,
+        "winning_arch_id": "arch_78be90bdc9",
+        "winning_config": {
+          "num_qubits": 4,
+          "num_layers": 1,
+          "rotation_gates": [
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "linear",
+          "entanglement_freq": 1,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_78be90bdc9"
+        },
+        "recomputed_fitness": 0.774,
+        "val_accuracy": 1.0,
+        "complexity_score": 0.13,
+        "robustness_score": 1.0,
+        "cx_gates": 3,
+        "depth": 8
+      },
+      {
+        "configuration": "Complexity focused",
+        "weights": {
+          "w_perf": 0.35,
+          "w_comp": 0.5,
+          "w_rob": 0.15
+        },
+        "pool_size": 81,
+        "winning_arch_id": "arch_7055e3ef89",
+        "winning_config": {
+          "num_qubits": 4,
+          "num_layers": 1,
+          "rotation_gates": [
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "linear",
+          "entanglement_freq": 2,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_7055e3ef89"
+        },
+        "recomputed_fitness": 0.460759,
+        "val_accuracy": 0.9667,
+        "complexity_score": 0.05,
+        "robustness_score": 0.982759,
+        "cx_gates": 0,
+        "depth": 5
+      },
+      {
+        "configuration": "Noise focused",
+        "weights": {
+          "w_perf": 0.4,
+          "w_comp": 0.2,
+          "w_rob": 0.4
+        },
+        "pool_size": 81,
+        "winning_arch_id": "arch_78be90bdc9",
+        "winning_config": {
+          "num_qubits": 4,
+          "num_layers": 1,
+          "rotation_gates": [
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "linear",
+          "entanglement_freq": 1,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_78be90bdc9"
+        },
+        "recomputed_fitness": 0.774,
+        "val_accuracy": 1.0,
+        "complexity_score": 0.13,
+        "robustness_score": 1.0,
+        "cx_gates": 3,
+        "depth": 8
+      }
+    ],
+    "winner_changes_across_weights": true
+  },
+  "extension_B_training_budget_sensitivity": {
+    "experiment_id": "EXT-BUDGET-20261205-121902-048aeb",
+    "seed": 42,
+    "budgets": [
+      25,
+      35,
+      75
+    ],
+    "results": [
+      {
+        "model_name": "Fixed Shallow VQC",
+        "maxiter": 25,
+        "val_accuracy": 1.0,
+        "test_accuracy": 0.99,
+        "training_time_seconds": 7.51,
+        "num_parameters": 8,
+        "cx_gates": 3,
+        "depth": 6
+      },
+      {
+        "model_name": "Fixed Standard VQC",
+        "maxiter": 25,
+        "val_accuracy": 0.95,
+        "test_accuracy": 0.85,
+        "training_time_seconds": 15.64,
+        "num_parameters": 24,
+        "cx_gates": 6,
+        "depth": 12
+      },
+      {
+        "model_name": "Fixed Deep VQC",
+        "maxiter": 25,
+        "val_accuracy": 0.9333,
+        "test_accuracy": 0.92,
+        "training_time_seconds": 24.65,
+        "num_parameters": 40,
+        "cx_gates": 16,
+        "depth": 27
+      },
+      {
+        "model_name": "Search-Selected VQC (arch_4169ee9360)",
+        "maxiter": 25,
+        "val_accuracy": 0.8333,
+        "test_accuracy": 0.88,
+        "training_time_seconds": 16.36,
+        "num_parameters": 32,
+        "cx_gates": 1,
+        "depth": 10
+      },
+      {
+        "model_name": "Fixed Shallow VQC",
+        "maxiter": 35,
+        "val_accuracy": 1.0,
+        "test_accuracy": 0.99,
+        "training_time_seconds": 10.54,
+        "num_parameters": 8,
+        "cx_gates": 3,
+        "depth": 6
+      },
+      {
+        "model_name": "Fixed Standard VQC",
+        "maxiter": 35,
+        "val_accuracy": 0.9833,
+        "test_accuracy": 0.95,
+        "training_time_seconds": 20.97,
+        "num_parameters": 24,
+        "cx_gates": 6,
+        "depth": 12
+      },
+      {
+        "model_name": "Fixed Deep VQC",
+        "maxiter": 35,
+        "val_accuracy": 0.9333,
+        "test_accuracy": 0.92,
+        "training_time_seconds": 34.62,
+        "num_parameters": 40,
+        "cx_gates": 16,
+        "depth": 27
+      },
+      {
+        "model_name": "Search-Selected VQC (arch_4169ee9360)",
+        "maxiter": 35,
+        "val_accuracy": 0.8833,
+        "test_accuracy": 0.9,
+        "training_time_seconds": 22.83,
+        "num_parameters": 32,
+        "cx_gates": 1,
+        "depth": 10
+      },
+      {
+        "model_name": "Fixed Shallow VQC",
+        "maxiter": 75,
+        "val_accuracy": 1.0,
+        "test_accuracy": 0.99,
+        "training_time_seconds": 22.67,
+        "num_parameters": 8,
+        "cx_gates": 3,
+        "depth": 6
+      },
+      {
+        "model_name": "Fixed Standard VQC",
+        "maxiter": 75,
+        "val_accuracy": 1.0,
+        "test_accuracy": 0.96,
+        "training_time_seconds": 45.46,
+        "num_parameters": 24,
+        "cx_gates": 6,
+        "depth": 12
+      },
+      {
+        "model_name": "Fixed Deep VQC",
+        "maxiter": 75,
+        "val_accuracy": 1.0,
+        "test_accuracy": 1.0,
+        "training_time_seconds": 73.48,
+        "num_parameters": 40,
+        "cx_gates": 16,
+        "depth": 27
+      },
+      {
+        "model_name": "Search-Selected VQC (arch_4169ee9360)",
+        "maxiter": 75,
+        "val_accuracy": 0.95,
+        "test_accuracy": 0.93,
+        "training_time_seconds": 48.94,
+        "num_parameters": 32,
+        "cx_gates": 1,
+        "depth": 10
+      }
+    ],
+    "note": "Deep VQC performance change under larger budgets tests optimizer budget sensitivity; gradient variance was not computed so barren plateaus remain unverified."
+  },
+  "extension_C_fitness_ablation": {
+    "note": "Includes both candidate-pool reranking AND independent fresh EA Seed-42 searches under each normalized objective.",
+    "reranked_ablation": [
+      {
+        "ablation": "Perf_only",
+        "formula": "F(A) = ValAcc(A) [complexity & noise ignored]",
+        "pool_size": 81,
+        "top_arch_id": "arch_d7d0ecd7e2",
+        "top_score": 1.0,
+        "val_accuracy": 1.0,
+        "cx_gates": 15,
+        "depth": 18
+      },
+      {
+        "ablation": "Perf_minus_Comp",
+        "formula": "F(A) = 0.50*ValAcc(A) - 0.30*C(A) [depth/50, CX/30 normalized]",
+        "pool_size": 81,
+        "top_arch_id": "arch_a1d9c24c2f",
+        "top_score": 0.47065,
+        "val_accuracy": 0.9833,
+        "cx_gates": 0,
+        "depth": 7
+      },
+      {
+        "ablation": "Perf_minus_Comp_plus_Rob",
+        "formula": "F(A) = 0.50*ValAcc(A) - 0.30*C(A) + 0.20*R(A)",
+        "pool_size": 81,
+        "top_arch_id": "arch_7055e3ef89",
+        "top_score": 0.664902,
+        "val_accuracy": 0.9667,
+        "cx_gates": 0,
+        "depth": 5
+      }
+    ],
+    "fresh_search_ablation_seed42": [
+      {
+        "ablation": "Perf_only",
+        "formula": "F(A) = ValAcc(A) [complexity & noise ignored]",
+        "source": "Fresh EA Seed 42 rerun (maxiter=25)",
+        "winning_arch_id": "arch_931d59dd45",
+        "winning_fitness": 1.0,
+        "val_accuracy": 1.0,
+        "cx_gates": 8,
+        "depth": 19,
+        "unique_evals": 8
+      },
+      {
+        "ablation": "Perf_minus_Comp",
+        "formula": "F(A) = 0.50*ValAcc(A) - 0.30*C(A) [depth/50, CX/30 normalized]",
+        "source": "Fresh EA Seed 42 rerun (maxiter=25)",
+        "winning_arch_id": "arch_4169ee9360",
+        "winning_fitness": 0.415,
+        "val_accuracy": 0.9,
+        "cx_gates": 1,
+        "depth": 10,
+        "unique_evals": 9
+      },
+      {
+        "ablation": "Perf_minus_Comp_plus_Rob",
+        "formula": "F(A) = 0.50*ValAcc(A) - 0.30*C(A) + 0.20*R(A)",
+        "source": "Phase 4 EA Seed 42 (maxiter=25)",
+        "winning_arch_id": "arch_4169ee9360",
+        "winning_fitness": 0.615,
+        "val_accuracy": 0.9,
+        "cx_gates": 1,
+        "depth": 10
+      }
+    ]
+  },
+  "extension_D_hardware_transpilation": {
+    "basis_gates": [
+      "rz",
+      "sx",
+      "x",
+      "cx"
+    ],
+    "optimization_level": 3,
+    "seed_transpiler": 42,
+    "disclaimer": "Transpiled circuit estimates under stated synthetic coupling maps and IBM-style native basis; NOT physical hardware execution measurements.",
+    "results": [
+      {
+        "coupling_map": "Linear_4Q",
+        "model_name": "Fixed Shallow VQC",
+        "logical_depth": 6,
+        "transpiled_depth": 13,
+        "logical_cx": 3,
+        "transpiled_cx": 3,
+        "transpiled_total_gates": 43,
+        "transpiled_ops": {
+          "rz": 24,
+          "sx": 16,
+          "cx": 3
+        }
+      },
+      {
+        "coupling_map": "Linear_4Q",
+        "model_name": "Fixed Standard VQC",
+        "logical_depth": 12,
+        "transpiled_depth": 22,
+        "logical_cx": 6,
+        "transpiled_cx": 6,
+        "transpiled_total_gates": 74,
+        "transpiled_ops": {
+          "rz": 44,
+          "sx": 24,
+          "cx": 6
+        }
+      },
+      {
+        "coupling_map": "Linear_4Q",
+        "model_name": "Fixed Deep VQC",
+        "logical_depth": 27,
+        "transpiled_depth": 84,
+        "logical_cx": 16,
+        "transpiled_cx": 58,
+        "transpiled_total_gates": 166,
+        "transpiled_ops": {
+          "rz": 68,
+          "cx": 58,
+          "sx": 40
+        }
+      },
+      {
+        "coupling_map": "Linear_4Q",
+        "model_name": "Search-Selected VQC (arch_4169ee9360)",
+        "logical_depth": 10,
+        "transpiled_depth": 38,
+        "logical_cx": 1,
+        "transpiled_cx": 1,
+        "transpiled_total_gates": 146,
+        "transpiled_ops": {
+          "rz": 87,
+          "sx": 58,
+          "cx": 1
+        }
+      },
+      {
+        "coupling_map": "T_HeavyHex_4Q_Subgraph",
+        "model_name": "Fixed Shallow VQC",
+        "logical_depth": 6,
+        "transpiled_depth": 20,
+        "logical_cx": 3,
+        "transpiled_cx": 6,
+        "transpiled_total_gates": 46,
+        "transpiled_ops": {
+          "rz": 24,
+          "sx": 16,
+          "cx": 6
+        }
+      },
+      {
+        "coupling_map": "T_HeavyHex_4Q_Subgraph",
+        "model_name": "Fixed Standard VQC",
+        "logical_depth": 12,
+        "transpiled_depth": 31,
+        "logical_cx": 6,
+        "transpiled_cx": 9,
+        "transpiled_total_gates": 77,
+        "transpiled_ops": {
+          "rz": 44,
+          "sx": 24,
+          "cx": 9
+        }
+      },
+      {
+        "coupling_map": "T_HeavyHex_4Q_Subgraph",
+        "model_name": "Fixed Deep VQC",
+        "logical_depth": 27,
+        "transpiled_depth": 84,
+        "logical_cx": 16,
+        "transpiled_cx": 37,
+        "transpiled_total_gates": 145,
+        "transpiled_ops": {
+          "rz": 68,
+          "sx": 40,
+          "cx": 37
+        }
+      },
+      {
+        "coupling_map": "T_HeavyHex_4Q_Subgraph",
+        "model_name": "Search-Selected VQC (arch_4169ee9360)",
+        "logical_depth": 10,
+        "transpiled_depth": 38,
+        "logical_cx": 1,
+        "transpiled_cx": 1,
+        "transpiled_total_gates": 146,
+        "transpiled_ops": {
+          "rz": 87,
+          "sx": 58,
+          "cx": 1
+        }
+      }
+    ]
+  },
+  "extension_E_harder_class_pair": {
+    "experiment_id": "EXT-0VS6-20261205-122557-eeac2e",
+    "dataset": "Fashion-MNIST Binary Class 0 (T-shirt/top) vs Class 6 (Shirt), 200/60/100 balanced",
+    "label_mapping": {
+      "0": 0,
+      "6": 1
+    },
+    "pca_explained_variance_ratio": [
+      0.3516,
+      0.1716,
+      0.0637,
+      0.0421
+    ],
+    "pca_cumulative_variance": 0.629,
+    "baseline_comparisons": [
+      {
+        "model_name": "Linear SVM",
+        "val_accuracy": 0.8667,
+        "test_accuracy": 0.8,
+        "cx_gates": null,
+        "depth": null
+      },
+      {
+        "model_name": "RBF SVM",
+        "val_accuracy": 0.8833,
+        "test_accuracy": 0.81,
+        "cx_gates": null,
+        "depth": null
+      },
+      {
+        "model_name": "Original MLP (4,) iter=300",
+        "val_accuracy": 0.85,
+        "test_accuracy": 0.72,
+        "cx_gates": null,
+        "depth": null
+      },
+      {
+        "model_name": "Tuned MLP (16,) iter=1000",
+        "val_accuracy": 0.9,
+        "test_accuracy": 0.77,
+        "cx_gates": null,
+        "depth": null
+      },
+      {
+        "model_name": "Fixed Shallow VQC",
+        "val_accuracy": 0.8,
+        "test_accuracy": 0.73,
+        "cx_gates": 3,
+        "depth": 6
+      },
+      {
+        "model_name": "Fixed Standard VQC",
+        "val_accuracy": 0.7167,
+        "test_accuracy": 0.74,
+        "cx_gates": 6,
+        "depth": 12
+      }
+    ],
+    "search_comparison_seed42": [
+      {
+        "method": "EA_0vs6_Winner",
+        "arch_id": "arch_d05f2d3a1e",
+        "config": {
+          "num_qubits": 4,
+          "num_layers": 3,
+          "rotation_gates": [
+            "rx",
+            "ry"
+          ],
+          "entanglement_type": "pairwise",
+          "entanglement_freq": 1,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_d05f2d3a1e"
+        },
+        "search_fitness_maxiter25": 0.539,
+        "search_val_acc_maxiter25": 0.8,
+        "retrained_val_acc_maxiter35": 0.7667,
+        "retrained_test_acc_maxiter35": 0.69,
+        "cx_gates": 5,
+        "depth": 12,
+        "unique_evals": 9
+      },
+      {
+        "method": "RS_0vs6_Winner",
+        "arch_id": "arch_8f1d6835d1",
+        "config": {
+          "num_qubits": 4,
+          "num_layers": 3,
+          "rotation_gates": [
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "none",
+          "entanglement_freq": 2,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_8f1d6835d1"
+        },
+        "search_fitness_maxiter25": 0.589667,
+        "search_val_acc_maxiter25": 0.8333,
+        "retrained_val_acc_maxiter35": 0.7833,
+        "retrained_test_acc_maxiter35": 0.68,
+        "cx_gates": 0,
+        "depth": 9,
+        "unique_evals": 9
+      }
+    ]
+  }
+}

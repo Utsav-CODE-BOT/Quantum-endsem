@@ -250,9 +250,9 @@ else:
 if best_depth is not None:
     depth_val = str(best_depth)
     if base_depth is not None and base_depth > 0:
-        depth_pct = ((base_depth - best_depth) / base_depth) * 100
-        depth_delta = f"-{depth_pct:.1f}% vs Baseline (Depth {base_depth})"
-        depth_delta_type = "positive" if depth_pct >= 0 else "negative"
+        depth_diff_pct = ((best_depth - base_depth) / base_depth) * 100
+        depth_delta = f"{depth_diff_pct:+.1f}% vs Baseline (Depth {base_depth})"
+        depth_delta_type = "positive" if depth_diff_pct <= 0 else "negative"
     else:
         depth_delta = "Search candidate depth"
         depth_delta_type = "neutral"
@@ -265,9 +265,9 @@ else:
 if best_params is not None:
     param_val = str(best_params)
     if base_params is not None and base_params > 0:
-        param_pct = ((base_params - best_params) / base_params) * 100
-        param_delta = f"-{param_pct:.1f}% vs Baseline ({base_params} params)"
-        param_delta_type = "positive" if param_pct >= 0 else "negative"
+        param_diff_pct = ((best_params - base_params) / base_params) * 100
+        param_delta = f"{param_diff_pct:+.1f}% vs Baseline ({base_params} params)"
+        param_delta_type = "positive" if param_diff_pct <= 0 else "negative"
     else:
         param_delta = "Trainable parameters"
         param_delta_type = "neutral"
@@ -284,9 +284,9 @@ if best_cx is not None:
             cx_delta = f"-100% CX overhead ({base_cx} -> 0)"
             cx_delta_type = "positive"
         elif base_cx > 0:
-            diff = base_cx - best_cx
+            diff = best_cx - base_cx
             cx_delta = f"{diff:+d} CX gates vs Baseline ({base_cx})"
-            cx_delta_type = "positive" if diff > 0 else "neutral"
+            cx_delta_type = "positive" if diff < 0 else ("negative" if diff > 0 else "neutral")
         else:
             cx_delta = f"{best_cx} CX gates"
             cx_delta_type = "neutral"

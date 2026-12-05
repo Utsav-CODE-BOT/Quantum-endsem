@@ -84,8 +84,8 @@ else:
 opt_depth = best_arch.get("circuit_metadata", {}).get("circuit_depth")
 base_depth = base_exp.get("circuit_metadata", {}).get("circuit_depth")
 if opt_depth is not None and base_depth is not None and base_depth > 0:
-    red_pct = ((base_depth - opt_depth) / base_depth) * 100
-    val_depth_str = f"-{red_pct:.1f}%"
+    delta_pct = ((opt_depth - base_depth) / base_depth) * 100
+    val_depth_str = f"{delta_pct:+.1f}%"
     delta_depth = f"{base_depth} → {opt_depth} circuit depth"
 elif opt_depth is not None:
     val_depth_str = f"Depth {opt_depth}"

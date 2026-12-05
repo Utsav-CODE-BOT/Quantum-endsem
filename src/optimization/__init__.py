@@ -12,6 +12,7 @@ from src.optimization.evolutionary_search import (
     GenerationRecord,
 )
 from src.optimization.mutation import ArchitectureMutation
+from src.optimization.random_search import RandomSearchEngine, RandomSearchResult
 from src.optimization.selection import TournamentSelection
 
 __all__ = [
@@ -24,4 +25,6 @@ __all__ = [
     "EvolutionarySearchEngine",
     "EvolutionarySearchResult",
     "GenerationRecord",
+    "RandomSearchEngine",
+    "RandomSearchResult",
 ]

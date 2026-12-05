@@ -69,6 +69,20 @@ def test_classical_mlp(synthetic_data: tuple[np.ndarray, np.ndarray]) -> None:
     assert 0.0 <= report.accuracy <= 1.0
 
 
+def test_classical_mlp_reproducibility_and_param_counts(synthetic_data: tuple[np.ndarray, np.ndarray]) -> None:
+    X, y = synthetic_data
+    X_train, y_train = X[:20], y[:20]
+
+    mlp_a = ClassicalMLP(hidden_layer_sizes=(4,), max_iter=50, random_seed=42).fit(X_train, y_train)
+    mlp_b = ClassicalMLP(hidden_layer_sizes=(4,), max_iter=50, random_seed=42).fit(X_train, y_train)
+    assert mlp_a.num_parameters == 25
+    np.testing.assert_array_equal(mlp_a.predict(X[20:]), mlp_b.predict(X[20:]))
+    np.testing.assert_allclose(mlp_a.predict_proba(X[20:]), mlp_b.predict_proba(X[20:]))
+
+    mlp_16 = ClassicalMLP(hidden_layer_sizes=(16,), max_iter=50, random_seed=42).fit(X_train, y_train)
+    assert mlp_16.num_parameters == 97
+
+
 def test_fixed_vqc_factories() -> None:
     shallow = create_fixed_shallow_vqc(num_qubits=4, maxiter=5)
     assert shallow.num_layers == 1

@@ -1,0 +1,4155 @@
+{
+  "experiment_id": "MLP-DIAG-20261205-111451-0d4f46",
+  "dataset_audit": {
+    "train_shape": [
+      200,
+      4
+    ],
+    "val_shape": [
+      60,
+      4
+    ],
+    "test_shape": [
+      100,
+      4
+    ],
+    "train_class_balance": [
+      100,
+      100
+    ],
+    "val_class_balance": [
+      30,
+      30
+    ],
+    "test_class_balance": [
+      50,
+      50
+    ],
+    "feature_min": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "feature_max": [
+      3.1416,
+      3.1416,
+      3.1416,
+      3.1416
+    ],
+    "feature_mean": [
+      1.7366,
+      1.5544,
+      1.6783,
+      1.2692
+    ]
+  },
+  "repo_wrapper_reproduction": {
+    "val_accuracy": 0.3,
+    "test_accuracy": 0.4,
+    "test_f1": 0.3961,
+    "num_parameters": 25
+  },
+  "configurations": {
+    "original_h4_adam_300": {
+      "role": "Capacity-matched baseline (25 params)",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 25,
+        "converged_runs": 0,
+        "dead_relu_runs": 2,
+        "val_acc_mean": 0.62,
+        "val_acc_std": 0.2468,
+        "val_acc_min": 0.3,
+        "val_acc_max": 0.9667,
+        "test_acc_mean": 0.626,
+        "test_acc_std": 0.1792,
+        "test_acc_min": 0.4,
+        "test_acc_max": 0.85,
+        "final_loss_mean": 0.5193
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 25,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 1.090404,
+          "final_loss": 0.697708,
+          "train_accuracy": 0.515,
+          "val_accuracy": 0.3,
+          "val_precision": 0.2917,
+          "val_recall": 0.3,
+          "val_f1": 0.2929,
+          "val_confusion_matrix": [
+            [
+              12,
+              18
+            ],
+            [
+              24,
+              6
+            ]
+          ],
+          "test_accuracy": 0.4,
+          "test_precision": 0.3974,
+          "test_recall": 0.4,
+          "test_f1": 0.3961,
+          "test_roc_auc": 0.402,
+          "test_confusion_matrix": [
+            [
+              24,
+              26
+            ],
+            [
+              34,
+              16
+            ]
+          ],
+          "test_predicted_counts": [
+            58,
+            42
+          ],
+          "val_predicted_counts": [
+            36,
+            24
+          ],
+          "dead_hidden_units_train": 2,
+          "training_time_seconds": 0.2974,
+          "loss_curve_sample": [
+            1.090404,
+            0.979921,
+            0.897274,
+            0.835714,
+            0.791001,
+            0.758702,
+            0.73534,
+            0.71902,
+            0.708223,
+            0.702182,
+            0.697708
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 25,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.832976,
+          "final_loss": 0.563321,
+          "train_accuracy": 0.5,
+          "val_accuracy": 0.5,
+          "val_precision": 0.25,
+          "val_recall": 0.5,
+          "val_f1": 0.3333,
+          "val_confusion_matrix": [
+            [
+              0,
+              30
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.5,
+          "test_precision": 0.25,
+          "test_recall": 0.5,
+          "test_f1": 0.3333,
+          "test_roc_auc": 0.9984,
+          "test_confusion_matrix": [
+            [
+              0,
+              50
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            0,
+            100
+          ],
+          "val_predicted_counts": [
+            0,
+            60
+          ],
+          "dead_hidden_units_train": 1,
+          "training_time_seconds": 0.2981,
+          "loss_curve_sample": [
+            0.832976,
+            0.777093,
+            0.733172,
+            0.699955,
+            0.673833,
+            0.651477,
+            0.631236,
+            0.612526,
+            0.595124,
+            0.578648,
+            0.563321
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 25,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.681539,
+          "final_loss": 0.392685,
+          "train_accuracy": 0.7,
+          "val_accuracy": 0.6333,
+          "val_precision": 0.7885,
+          "val_recall": 0.6333,
+          "val_f1": 0.5764,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              22,
+              8
+            ]
+          ],
+          "test_accuracy": 0.65,
+          "test_precision": 0.7941,
+          "test_recall": 0.65,
+          "test_f1": 0.6011,
+          "test_roc_auc": 0.9768,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              35,
+              15
+            ]
+          ],
+          "test_predicted_counts": [
+            85,
+            15
+          ],
+          "val_predicted_counts": [
+            52,
+            8
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 0.3394,
+          "loss_curve_sample": [
+            0.681539,
+            0.620026,
+            0.580291,
+            0.547434,
+            0.520922,
+            0.497728,
+            0.476353,
+            0.455358,
+            0.433842,
+            0.412276,
+            0.392685
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 25,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 1.614615,
+          "final_loss": 0.559058,
+          "train_accuracy": 0.745,
+          "val_accuracy": 0.7,
+          "val_precision": 0.8125,
+          "val_recall": 0.7,
+          "val_f1": 0.6703,
+          "val_confusion_matrix": [
+            [
+              12,
+              18
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.73,
+          "test_precision": 0.8247,
+          "test_recall": 0.73,
+          "test_f1": 0.7088,
+          "test_roc_auc": 0.7312,
+          "test_confusion_matrix": [
+            [
+              23,
+              27
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            23,
+            77
+          ],
+          "val_predicted_counts": [
+            12,
+            48
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 0.3383,
+          "loss_curve_sample": [
+            1.614615,
+            1.427615,
+            1.238742,
+            1.049307,
+            0.887012,
+            0.783826,
+            0.719149,
+            0.669439,
+            0.62777,
+            0.591225,
+            0.559058
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 25,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 1.4382,
+          "final_loss": 0.383582,
+          "train_accuracy": 0.94,
+          "val_accuracy": 0.9667,
+          "val_precision": 0.9688,
+          "val_recall": 0.9667,
+          "val_f1": 0.9666,
+          "val_confusion_matrix": [
+            [
+              28,
+              2
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.85,
+          "test_precision": 0.8617,
+          "test_recall": 0.85,
+          "test_f1": 0.8488,
+          "test_roc_auc": 0.9432,
+          "test_confusion_matrix": [
+            [
+              38,
+              12
+            ],
+            [
+              3,
+              47
+            ]
+          ],
+          "test_predicted_counts": [
+            41,
+            59
+          ],
+          "val_predicted_counts": [
+            28,
+            32
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 0.3121,
+          "loss_curve_sample": [
+            1.4382,
+            1.270232,
+            1.129743,
+            0.992128,
+            0.842489,
+            0.705417,
+            0.599345,
+            0.520333,
+            0.462002,
+            0.417869,
+            0.383582
+          ]
+        }
+      ]
+    },
+    "original_h4_adam_2000": {
+      "role": "Capacity-matched extended budget (25 params)",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 25,
+        "converged_runs": 5,
+        "dead_relu_runs": 2,
+        "val_acc_mean": 0.8567,
+        "val_acc_std": 0.3022,
+        "val_acc_min": 0.3167,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 0.852,
+        "test_acc_std": 0.2251,
+        "test_acc_min": 0.46,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.2077
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 25,
+          "n_iter": 357,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 1.090404,
+          "final_loss": 0.691365,
+          "train_accuracy": 0.505,
+          "val_accuracy": 0.3167,
+          "val_precision": 0.3148,
+          "val_recall": 0.3167,
+          "val_f1": 0.315,
+          "val_confusion_matrix": [
+            [
+              11,
+              19
+            ],
+            [
+              22,
+              8
+            ]
+          ],
+          "test_accuracy": 0.46,
+          "test_precision": 0.4599,
+          "test_recall": 0.46,
+          "test_f1": 0.4598,
+          "test_roc_auc": 0.4492,
+          "test_confusion_matrix": [
+            [
+              22,
+              28
+            ],
+            [
+              26,
+              24
+            ]
+          ],
+          "test_predicted_counts": [
+            48,
+            52
+          ],
+          "val_predicted_counts": [
+            33,
+            27
+          ],
+          "dead_hidden_units_train": 2,
+          "training_time_seconds": 0.3584,
+          "loss_curve_sample": [
+            1.090404,
+            0.964309,
+            0.87461,
+            0.81143,
+            0.768212,
+            0.738694,
+            0.71902,
+            0.706986,
+            0.700567,
+            0.695739,
+            0.691911,
+            0.691365
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 25,
+          "n_iter": 1462,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.832976,
+          "final_loss": 0.075359,
+          "train_accuracy": 0.99,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 2,
+          "training_time_seconds": 1.5274,
+          "loss_curve_sample": [
+            0.832976,
+            0.654335,
+            0.566986,
+            0.493698,
+            0.419437,
+            0.322229,
+            0.223495,
+            0.157244,
+            0.117526,
+            0.092474,
+            0.075457,
+            0.075359
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 25,
+          "n_iter": 1044,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.681539,
+          "final_loss": 0.059007,
+          "train_accuracy": 0.99,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.99,
+          "test_precision": 0.9902,
+          "test_recall": 0.99,
+          "test_f1": 0.99,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              49,
+              1
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            49,
+            51
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 0.9557,
+          "loss_curve_sample": [
+            0.681539,
+            0.534433,
+            0.456782,
+            0.384062,
+            0.317935,
+            0.261136,
+            0.145672,
+            0.107235,
+            0.086017,
+            0.070864,
+            0.059301,
+            0.059007
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 25,
+          "n_iter": 1520,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 1.614615,
+          "final_loss": 0.115459,
+          "train_accuracy": 0.975,
+          "val_accuracy": 0.9667,
+          "val_precision": 0.9667,
+          "val_recall": 0.9667,
+          "val_f1": 0.9667,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              1,
+              29
+            ]
+          ],
+          "test_accuracy": 0.87,
+          "test_precision": 0.8824,
+          "test_recall": 0.87,
+          "test_f1": 0.8689,
+          "test_roc_auc": 0.9828,
+          "test_confusion_matrix": [
+            [
+              39,
+              11
+            ],
+            [
+              2,
+              48
+            ]
+          ],
+          "test_predicted_counts": [
+            41,
+            59
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.4032,
+          "loss_curve_sample": [
+            1.614615,
+            0.778711,
+            0.553748,
+            0.414324,
+            0.316537,
+            0.25323,
+            0.209646,
+            0.177332,
+            0.152112,
+            0.131872,
+            0.115459
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 25,
+          "n_iter": 1228,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 1.4382,
+          "final_loss": 0.097115,
+          "train_accuracy": 0.98,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.94,
+          "test_precision": 0.9464,
+          "test_recall": 0.94,
+          "test_f1": 0.9398,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              44,
+              6
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            44,
+            56
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.3317,
+          "loss_curve_sample": [
+            1.4382,
+            0.832544,
+            0.455491,
+            0.323121,
+            0.250336,
+            0.203581,
+            0.171179,
+            0.146397,
+            0.127168,
+            0.111078,
+            0.097808,
+            0.097115
+          ]
+        }
+      ]
+    },
+    "control_h4_tanh_2000": {
+      "role": "25-param smooth activation control (tanh)",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 25,
+        "converged_runs": 5,
+        "dead_relu_runs": 0,
+        "val_acc_mean": 0.9967,
+        "val_acc_std": 0.0075,
+        "val_acc_min": 0.9833,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 0.976,
+        "test_acc_std": 0.0358,
+        "test_acc_min": 0.92,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.0887
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "tanh",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 25,
+          "n_iter": 1563,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.919901,
+          "final_loss": 0.073548,
+          "train_accuracy": 0.995,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.5699,
+          "loss_curve_sample": [
+            0.919901,
+            0.754994,
+            0.688279,
+            0.584582,
+            0.410472,
+            0.251461,
+            0.183452,
+            0.142416,
+            0.113328,
+            0.091141,
+            0.073745,
+            0.073548
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "tanh",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 25,
+          "n_iter": 1542,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.724763,
+          "final_loss": 0.078592,
+          "train_accuracy": 0.995,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.5269,
+          "loss_curve_sample": [
+            0.724763,
+            0.586998,
+            0.414777,
+            0.314824,
+            0.248128,
+            0.200233,
+            0.164477,
+            0.13682,
+            0.114543,
+            0.095468,
+            0.078691,
+            0.078592
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "tanh",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 25,
+          "n_iter": 1543,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.865318,
+          "final_loss": 0.081265,
+          "train_accuracy": 0.99,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.3944,
+          "loss_curve_sample": [
+            0.865318,
+            0.501185,
+            0.431955,
+            0.375726,
+            0.321976,
+            0.264013,
+            0.20259,
+            0.154527,
+            0.121883,
+            0.098783,
+            0.081461,
+            0.081265
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "tanh",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 25,
+          "n_iter": 1446,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 1.127685,
+          "final_loss": 0.111496,
+          "train_accuracy": 0.975,
+          "val_accuracy": 0.9833,
+          "val_precision": 0.9839,
+          "val_recall": 0.9833,
+          "val_f1": 0.9833,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.92,
+          "test_precision": 0.931,
+          "test_recall": 0.92,
+          "test_f1": 0.9195,
+          "test_roc_auc": 0.992,
+          "test_confusion_matrix": [
+            [
+              42,
+              8
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            42,
+            58
+          ],
+          "val_predicted_counts": [
+            29,
+            31
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.4148,
+          "loss_curve_sample": [
+            1.127685,
+            0.710199,
+            0.482248,
+            0.355459,
+            0.281677,
+            0.232671,
+            0.196752,
+            0.168806,
+            0.146234,
+            0.127592,
+            0.111992,
+            0.111496
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "tanh",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 25,
+          "n_iter": 1338,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.813389,
+          "final_loss": 0.098467,
+          "train_accuracy": 0.98,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.96,
+          "test_precision": 0.963,
+          "test_recall": 0.96,
+          "test_f1": 0.9599,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              46,
+              4
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            46,
+            54
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.4505,
+          "loss_curve_sample": [
+            0.813389,
+            0.518487,
+            0.356594,
+            0.28697,
+            0.23964,
+            0.203731,
+            0.174801,
+            0.150777,
+            0.130586,
+            0.113557,
+            0.099161,
+            0.098467
+          ]
+        }
+      ]
+    },
+    "control_h4_scaled_2000": {
+      "role": "25-param zero-mean input control (StandardScaler)",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 25,
+        "converged_runs": 5,
+        "dead_relu_runs": 0,
+        "val_acc_mean": 1.0,
+        "val_acc_std": 0.0,
+        "val_acc_min": 1.0,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 1.0,
+        "test_acc_std": 0.0,
+        "test_acc_min": 1.0,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.0721
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": true,
+          "seed": 42,
+          "num_parameters": 25,
+          "n_iter": 1402,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.971011,
+          "final_loss": 0.040734,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.3398,
+          "loss_curve_sample": [
+            0.971011,
+            0.793097,
+            0.706587,
+            0.590798,
+            0.469574,
+            0.365261,
+            0.268066,
+            0.150524,
+            0.090494,
+            0.059192,
+            0.04083,
+            0.040734
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": true,
+          "seed": 123,
+          "num_parameters": 25,
+          "n_iter": 1742,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.8745,
+          "final_loss": 0.146956,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.7468,
+          "loss_curve_sample": [
+            0.8745,
+            0.681317,
+            0.530102,
+            0.415952,
+            0.338856,
+            0.285047,
+            0.244898,
+            0.213323,
+            0.187449,
+            0.165679,
+            0.147055,
+            0.146956
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": true,
+          "seed": 2024,
+          "num_parameters": 25,
+          "n_iter": 1384,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.642964,
+          "final_loss": 0.096914,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.1885,
+          "loss_curve_sample": [
+            0.642964,
+            0.482478,
+            0.380525,
+            0.308344,
+            0.255403,
+            0.214229,
+            0.18094,
+            0.153642,
+            0.131658,
+            0.112642,
+            0.097207,
+            0.096914
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": true,
+          "seed": 2025,
+          "num_parameters": 25,
+          "n_iter": 1389,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.986119,
+          "final_loss": 0.029129,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 1.1082,
+          "loss_curve_sample": [
+            0.986119,
+            0.68794,
+            0.489058,
+            0.361301,
+            0.280491,
+            0.206097,
+            0.149462,
+            0.108267,
+            0.081342,
+            0.058866,
+            0.029884,
+            0.029129
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            4
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 2000,
+          "standardized_features": true,
+          "seed": 2026,
+          "num_parameters": 25,
+          "n_iter": 1201,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.871826,
+          "final_loss": 0.046981,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 0,
+          "training_time_seconds": 0.8984,
+          "loss_curve_sample": [
+            0.871826,
+            0.658024,
+            0.503429,
+            0.384484,
+            0.302074,
+            0.239251,
+            0.178383,
+            0.122956,
+            0.085137,
+            0.061435,
+            0.046981,
+            0.046981
+          ]
+        }
+      ]
+    },
+    "diag_A_h16_adam_300": {
+      "role": "Diagnostic A (16,) Adam iter=300",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 97,
+        "converged_runs": 0,
+        "dead_relu_runs": 5,
+        "val_acc_mean": 0.9633,
+        "val_acc_std": 0.038,
+        "val_acc_min": 0.9167,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 0.9,
+        "test_acc_std": 0.0485,
+        "test_acc_min": 0.86,
+        "test_acc_max": 0.98,
+        "final_loss_mean": 0.2502
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 97,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.584496,
+          "final_loss": 0.169799,
+          "train_accuracy": 0.97,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.91,
+          "test_precision": 0.9237,
+          "test_recall": 0.91,
+          "test_f1": 0.9093,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              41,
+              9
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            41,
+            59
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 6,
+          "training_time_seconds": 0.2419,
+          "loss_curve_sample": [
+            0.584496,
+            0.529608,
+            0.481638,
+            0.430241,
+            0.377135,
+            0.327378,
+            0.283269,
+            0.2461,
+            0.215096,
+            0.18982,
+            0.169799
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 97,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.70908,
+          "final_loss": 0.203552,
+          "train_accuracy": 0.98,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.98,
+          "test_precision": 0.9808,
+          "test_recall": 0.98,
+          "test_f1": 0.98,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              48,
+              2
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            48,
+            52
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.2362,
+          "loss_curve_sample": [
+            0.70908,
+            0.615675,
+            0.54504,
+            0.487153,
+            0.436474,
+            0.390673,
+            0.348266,
+            0.308474,
+            0.270412,
+            0.234649,
+            0.203552
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 97,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.866285,
+          "final_loss": 0.217673,
+          "train_accuracy": 0.95,
+          "val_accuracy": 0.9667,
+          "val_precision": 0.9688,
+          "val_recall": 0.9667,
+          "val_f1": 0.9666,
+          "val_confusion_matrix": [
+            [
+              28,
+              2
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.88,
+          "test_precision": 0.9032,
+          "test_recall": 0.88,
+          "test_f1": 0.8782,
+          "test_roc_auc": 0.9916,
+          "test_confusion_matrix": [
+            [
+              38,
+              12
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            38,
+            62
+          ],
+          "val_predicted_counts": [
+            28,
+            32
+          ],
+          "dead_hidden_units_train": 2,
+          "training_time_seconds": 0.2415,
+          "loss_curve_sample": [
+            0.866285,
+            0.745742,
+            0.657615,
+            0.57814,
+            0.506214,
+            0.443052,
+            0.384958,
+            0.332895,
+            0.28797,
+            0.24928,
+            0.217673
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 97,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 3.156259,
+          "final_loss": 0.382131,
+          "train_accuracy": 0.92,
+          "val_accuracy": 0.9333,
+          "val_precision": 0.9353,
+          "val_recall": 0.9333,
+          "val_f1": 0.9333,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              3,
+              27
+            ]
+          ],
+          "test_accuracy": 0.87,
+          "test_precision": 0.8713,
+          "test_recall": 0.87,
+          "test_f1": 0.8699,
+          "test_roc_auc": 0.9644,
+          "test_confusion_matrix": [
+            [
+              45,
+              5
+            ],
+            [
+              8,
+              42
+            ]
+          ],
+          "test_predicted_counts": [
+            53,
+            47
+          ],
+          "val_predicted_counts": [
+            32,
+            28
+          ],
+          "dead_hidden_units_train": 3,
+          "training_time_seconds": 0.2466,
+          "loss_curve_sample": [
+            3.156259,
+            2.501618,
+            1.957002,
+            1.525222,
+            1.19736,
+            0.953615,
+            0.771275,
+            0.630608,
+            0.524397,
+            0.443523,
+            0.382131
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 97,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 1.127088,
+          "final_loss": 0.277677,
+          "train_accuracy": 0.91,
+          "val_accuracy": 0.9167,
+          "val_precision": 0.9286,
+          "val_recall": 0.9167,
+          "val_f1": 0.9161,
+          "val_confusion_matrix": [
+            [
+              25,
+              5
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.86,
+          "test_precision": 0.8906,
+          "test_recall": 0.86,
+          "test_f1": 0.8572,
+          "test_roc_auc": 0.9864,
+          "test_confusion_matrix": [
+            [
+              36,
+              14
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            36,
+            64
+          ],
+          "val_predicted_counts": [
+            25,
+            35
+          ],
+          "dead_hidden_units_train": 6,
+          "training_time_seconds": 0.2489,
+          "loss_curve_sample": [
+            1.127088,
+            0.914602,
+            0.743786,
+            0.622347,
+            0.534773,
+            0.467991,
+            0.414416,
+            0.370263,
+            0.333869,
+            0.303192,
+            0.277677
+          ]
+        }
+      ]
+    },
+    "diag_A_h16_adam_1000": {
+      "role": "Diagnostic A Tuned (16,) Adam iter=1000",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 97,
+        "converged_runs": 3,
+        "dead_relu_runs": 5,
+        "val_acc_mean": 1.0,
+        "val_acc_std": 0.0,
+        "val_acc_min": 1.0,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 0.996,
+        "test_acc_std": 0.0055,
+        "test_acc_min": 0.99,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.0507
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 97,
+          "n_iter": 843,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.584496,
+          "final_loss": 0.040366,
+          "train_accuracy": 0.995,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.6859,
+          "loss_curve_sample": [
+            0.584496,
+            0.44079,
+            0.300077,
+            0.204349,
+            0.149124,
+            0.115206,
+            0.092633,
+            0.076455,
+            0.062786,
+            0.050048,
+            0.040559,
+            0.040366
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 97,
+          "n_iter": 788,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.70908,
+          "final_loss": 0.04142,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.6242,
+          "loss_curve_sample": [
+            0.70908,
+            0.509234,
+            0.381959,
+            0.277811,
+            0.191213,
+            0.135694,
+            0.10123,
+            0.078507,
+            0.06258,
+            0.050925,
+            0.042104,
+            0.04142
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 97,
+          "n_iter": 823,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.866285,
+          "final_loss": 0.044439,
+          "train_accuracy": 0.995,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 2,
+          "training_time_seconds": 0.7054,
+          "loss_curve_sample": [
+            0.866285,
+            0.598329,
+            0.415264,
+            0.279749,
+            0.191068,
+            0.136517,
+            0.10328,
+            0.081222,
+            0.065464,
+            0.053689,
+            0.044633,
+            0.044439
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 97,
+          "n_iter": 1000,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 3.156259,
+          "final_loss": 0.066451,
+          "train_accuracy": 0.995,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.99,
+          "test_precision": 0.9902,
+          "test_recall": 0.99,
+          "test_f1": 0.99,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              49,
+              1
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            49,
+            51
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 3,
+          "training_time_seconds": 0.8723,
+          "loss_curve_sample": [
+            3.156259,
+            1.405296,
+            0.673435,
+            0.380248,
+            0.252013,
+            0.184736,
+            0.143323,
+            0.115061,
+            0.09444,
+            0.078642,
+            0.066451
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 97,
+          "n_iter": 1000,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 1.127088,
+          "final_loss": 0.060595,
+          "train_accuracy": 0.98,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.99,
+          "test_precision": 0.9902,
+          "test_recall": 0.99,
+          "test_f1": 0.99,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              49,
+              1
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            49,
+            51
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.8755,
+          "loss_curve_sample": [
+            1.127088,
+            0.590209,
+            0.384083,
+            0.276864,
+            0.212576,
+            0.170918,
+            0.142059,
+            0.11462,
+            0.08937,
+            0.072846,
+            0.060595
+          ]
+        }
+      ]
+    },
+    "diag_B_h32_adam_300": {
+      "role": "Diagnostic B (32,) Adam iter=300",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 193,
+        "converged_runs": 0,
+        "dead_relu_runs": 5,
+        "val_acc_mean": 0.99,
+        "val_acc_std": 0.0091,
+        "val_acc_min": 0.9833,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 0.924,
+        "test_acc_std": 0.0279,
+        "test_acc_min": 0.89,
+        "test_acc_max": 0.95,
+        "final_loss_mean": 0.1429
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 193,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.833219,
+          "final_loss": 0.131302,
+          "train_accuracy": 0.98,
+          "val_accuracy": 0.9833,
+          "val_precision": 0.9839,
+          "val_recall": 0.9833,
+          "val_f1": 0.9833,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.95,
+          "test_precision": 0.9545,
+          "test_recall": 0.95,
+          "test_f1": 0.9499,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              45,
+              5
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            45,
+            55
+          ],
+          "val_predicted_counts": [
+            29,
+            31
+          ],
+          "dead_hidden_units_train": 9,
+          "training_time_seconds": 0.2665,
+          "loss_curve_sample": [
+            0.833219,
+            0.706525,
+            0.599338,
+            0.497271,
+            0.40512,
+            0.320691,
+            0.259859,
+            0.213988,
+            0.178824,
+            0.151792,
+            0.131302
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 193,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.838249,
+          "final_loss": 0.146433,
+          "train_accuracy": 0.975,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.93,
+          "test_precision": 0.9386,
+          "test_recall": 0.93,
+          "test_f1": 0.9297,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              43,
+              7
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            43,
+            57
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 7,
+          "training_time_seconds": 0.2522,
+          "loss_curve_sample": [
+            0.838249,
+            0.67571,
+            0.573469,
+            0.488809,
+            0.411637,
+            0.343834,
+            0.286468,
+            0.239702,
+            0.199986,
+            0.16916,
+            0.146433
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 193,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.781143,
+          "final_loss": 0.146076,
+          "train_accuracy": 0.97,
+          "val_accuracy": 0.9833,
+          "val_precision": 0.9839,
+          "val_recall": 0.9833,
+          "val_f1": 0.9833,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.89,
+          "test_precision": 0.9098,
+          "test_recall": 0.89,
+          "test_f1": 0.8887,
+          "test_roc_auc": 0.9992,
+          "test_confusion_matrix": [
+            [
+              39,
+              11
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            39,
+            61
+          ],
+          "val_predicted_counts": [
+            29,
+            31
+          ],
+          "dead_hidden_units_train": 6,
+          "training_time_seconds": 0.2868,
+          "loss_curve_sample": [
+            0.781143,
+            0.600511,
+            0.487351,
+            0.401207,
+            0.337364,
+            0.286405,
+            0.245624,
+            0.212879,
+            0.186173,
+            0.164075,
+            0.146076
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 193,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.909994,
+          "final_loss": 0.17077,
+          "train_accuracy": 0.97,
+          "val_accuracy": 0.9833,
+          "val_precision": 0.9839,
+          "val_recall": 0.9833,
+          "val_f1": 0.9833,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.9,
+          "test_precision": 0.9167,
+          "test_recall": 0.9,
+          "test_f1": 0.899,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              40,
+              10
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            40,
+            60
+          ],
+          "val_predicted_counts": [
+            29,
+            31
+          ],
+          "dead_hidden_units_train": 12,
+          "training_time_seconds": 0.264,
+          "loss_curve_sample": [
+            0.909994,
+            0.708305,
+            0.576906,
+            0.476894,
+            0.395031,
+            0.328877,
+            0.279165,
+            0.241586,
+            0.212543,
+            0.189306,
+            0.17077
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 193,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.756055,
+          "final_loss": 0.119868,
+          "train_accuracy": 0.98,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.95,
+          "test_precision": 0.9545,
+          "test_recall": 0.95,
+          "test_f1": 0.9499,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              45,
+              5
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            45,
+            55
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 7,
+          "training_time_seconds": 0.2574,
+          "loss_curve_sample": [
+            0.756055,
+            0.555157,
+            0.433083,
+            0.341969,
+            0.282463,
+            0.237064,
+            0.202259,
+            0.175055,
+            0.153228,
+            0.134861,
+            0.119868
+          ]
+        }
+      ]
+    },
+    "diag_B_h32_adam_1000": {
+      "role": "Diagnostic B Tuned (32,) Adam iter=1000",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 193,
+        "converged_runs": 5,
+        "dead_relu_runs": 5,
+        "val_acc_mean": 1.0,
+        "val_acc_std": 0.0,
+        "val_acc_min": 1.0,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 1.0,
+        "test_acc_std": 0.0,
+        "test_acc_min": 1.0,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.0336
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 193,
+          "n_iter": 680,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.833219,
+          "final_loss": 0.037015,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 8,
+          "training_time_seconds": 0.5679,
+          "loss_curve_sample": [
+            0.833219,
+            0.571258,
+            0.358336,
+            0.222224,
+            0.150216,
+            0.109294,
+            0.083873,
+            0.066546,
+            0.053875,
+            0.044303,
+            0.037015
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 193,
+          "n_iter": 711,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.838249,
+          "final_loss": 0.038773,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 7,
+          "training_time_seconds": 0.6034,
+          "loss_curve_sample": [
+            0.838249,
+            0.539708,
+            0.360959,
+            0.235472,
+            0.157485,
+            0.114741,
+            0.088065,
+            0.069808,
+            0.056548,
+            0.046531,
+            0.038773,
+            0.038773
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 193,
+          "n_iter": 802,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.781143,
+          "final_loss": 0.02924,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.7082,
+          "loss_curve_sample": [
+            0.781143,
+            0.426913,
+            0.271778,
+            0.186173,
+            0.134696,
+            0.100787,
+            0.077358,
+            0.060495,
+            0.048048,
+            0.038261,
+            0.029335,
+            0.02924
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 193,
+          "n_iter": 827,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.909994,
+          "final_loss": 0.036392,
+          "train_accuracy": 0.995,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 11,
+          "training_time_seconds": 0.7264,
+          "loss_curve_sample": [
+            0.909994,
+            0.50159,
+            0.303823,
+            0.20751,
+            0.155188,
+            0.121849,
+            0.093904,
+            0.073272,
+            0.057978,
+            0.046255,
+            0.036975,
+            0.036392
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            32
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 193,
+          "n_iter": 686,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.756055,
+          "final_loss": 0.026753,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 4,
+          "training_time_seconds": 0.7509,
+          "loss_curve_sample": [
+            0.756055,
+            0.405766,
+            0.256703,
+            0.180001,
+            0.133744,
+            0.102232,
+            0.077954,
+            0.05951,
+            0.044969,
+            0.034716,
+            0.027234,
+            0.026753
+          ]
+        }
+      ]
+    },
+    "diag_C_h16_8_adam_300": {
+      "role": "Diagnostic C (16,8) Adam iter=300",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 225,
+        "converged_runs": 0,
+        "dead_relu_runs": 5,
+        "val_acc_mean": 0.99,
+        "val_acc_std": 0.0149,
+        "val_acc_min": 0.9667,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 0.94,
+        "test_acc_std": 0.0442,
+        "test_acc_min": 0.88,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.0946
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 225,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.784703,
+          "final_loss": 0.085481,
+          "train_accuracy": 0.98,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.96,
+          "test_precision": 0.963,
+          "test_recall": 0.96,
+          "test_f1": 0.9599,
+          "test_roc_auc": 0.9996,
+          "test_confusion_matrix": [
+            [
+              46,
+              4
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            46,
+            54
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.4361,
+          "loss_curve_sample": [
+            0.784703,
+            0.654114,
+            0.566567,
+            0.430485,
+            0.309045,
+            0.231078,
+            0.179797,
+            0.144764,
+            0.119045,
+            0.09985,
+            0.085481
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 225,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.992139,
+          "final_loss": 0.102714,
+          "train_accuracy": 0.975,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.93,
+          "test_precision": 0.9386,
+          "test_recall": 0.93,
+          "test_f1": 0.9297,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              43,
+              7
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            43,
+            57
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.3505,
+          "loss_curve_sample": [
+            0.992139,
+            0.716794,
+            0.568848,
+            0.458169,
+            0.361026,
+            0.282213,
+            0.222175,
+            0.177988,
+            0.145504,
+            0.121042,
+            0.102714
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 225,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.881225,
+          "final_loss": 0.099055,
+          "train_accuracy": 0.98,
+          "val_accuracy": 0.9833,
+          "val_precision": 0.9839,
+          "val_recall": 0.9833,
+          "val_f1": 0.9833,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.93,
+          "test_precision": 0.9386,
+          "test_recall": 0.93,
+          "test_f1": 0.9297,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              43,
+              7
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            43,
+            57
+          ],
+          "val_predicted_counts": [
+            29,
+            31
+          ],
+          "dead_hidden_units_train": 2,
+          "training_time_seconds": 0.302,
+          "loss_curve_sample": [
+            0.881225,
+            0.674586,
+            0.561358,
+            0.462744,
+            0.360256,
+            0.269536,
+            0.206866,
+            0.165692,
+            0.136782,
+            0.11512,
+            0.099055
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 225,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.735706,
+          "final_loss": 0.144917,
+          "train_accuracy": 0.965,
+          "val_accuracy": 0.9667,
+          "val_precision": 0.9667,
+          "val_recall": 0.9667,
+          "val_f1": 0.9667,
+          "val_confusion_matrix": [
+            [
+              29,
+              1
+            ],
+            [
+              1,
+              29
+            ]
+          ],
+          "test_accuracy": 0.88,
+          "test_precision": 0.89,
+          "test_recall": 0.88,
+          "test_f1": 0.8792,
+          "test_roc_auc": 0.984,
+          "test_confusion_matrix": [
+            [
+              40,
+              10
+            ],
+            [
+              2,
+              48
+            ]
+          ],
+          "test_predicted_counts": [
+            42,
+            58
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.3105,
+          "loss_curve_sample": [
+            0.735706,
+            0.681011,
+            0.629452,
+            0.572347,
+            0.508734,
+            0.43708,
+            0.363796,
+            0.289404,
+            0.224872,
+            0.178586,
+            0.144917
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 300,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 225,
+          "n_iter": 300,
+          "converged": false,
+          "convergence_warning": true,
+          "initial_loss": 0.873707,
+          "final_loss": 0.040963,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 4,
+          "training_time_seconds": 0.3105,
+          "loss_curve_sample": [
+            0.873707,
+            0.589504,
+            0.381985,
+            0.260518,
+            0.187281,
+            0.136195,
+            0.10068,
+            0.077028,
+            0.060798,
+            0.049293,
+            0.040963
+          ]
+        }
+      ]
+    },
+    "diag_C_h16_8_adam_1000": {
+      "role": "Diagnostic C Tuned (16,8) Adam iter=1000",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 225,
+        "converged_runs": 5,
+        "dead_relu_runs": 5,
+        "val_acc_mean": 1.0,
+        "val_acc_std": 0.0,
+        "val_acc_min": 1.0,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 1.0,
+        "test_acc_std": 0.0,
+        "test_acc_min": 1.0,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.0212
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 225,
+          "n_iter": 586,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.784703,
+          "final_loss": 0.025596,
+          "train_accuracy": 0.995,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.5684,
+          "loss_curve_sample": [
+            0.784703,
+            0.573737,
+            0.322071,
+            0.188485,
+            0.125182,
+            0.089592,
+            0.067234,
+            0.051965,
+            0.041098,
+            0.03265,
+            0.026074,
+            0.025596
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 225,
+          "n_iter": 617,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.992139,
+          "final_loss": 0.026054,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.6184,
+          "loss_curve_sample": [
+            0.992139,
+            0.564916,
+            0.355153,
+            0.217111,
+            0.141848,
+            0.099442,
+            0.073194,
+            0.055476,
+            0.042763,
+            0.033475,
+            0.026625,
+            0.026054
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 225,
+          "n_iter": 680,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.881225,
+          "final_loss": 0.014214,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 2,
+          "training_time_seconds": 0.7106,
+          "loss_curve_sample": [
+            0.881225,
+            0.535824,
+            0.308958,
+            0.172728,
+            0.113871,
+            0.081502,
+            0.060576,
+            0.045866,
+            0.034158,
+            0.021995,
+            0.014214
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 225,
+          "n_iter": 633,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.735706,
+          "final_loss": 0.019659,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 5,
+          "training_time_seconds": 0.6521,
+          "loss_curve_sample": [
+            0.735706,
+            0.623931,
+            0.495002,
+            0.342526,
+            0.204618,
+            0.129617,
+            0.084878,
+            0.056801,
+            0.038732,
+            0.027236,
+            0.019846,
+            0.019659
+          ]
+        },
+        {
+          "hidden_layer_sizes": [
+            16,
+            8
+          ],
+          "activation": "relu",
+          "solver": "adam",
+          "learning_rate_init": 0.001,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 225,
+          "n_iter": 433,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": 0.873707,
+          "final_loss": 0.020337,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 4,
+          "training_time_seconds": 0.5446,
+          "loss_curve_sample": [
+            0.873707,
+            0.492897,
+            0.272861,
+            0.170177,
+            0.108752,
+            0.073891,
+            0.053466,
+            0.040465,
+            0.03157,
+            0.025218,
+            0.020525,
+            0.020337
+          ]
+        }
+      ]
+    },
+    "diag_D_h16_lbfgs_1000": {
+      "role": "Diagnostic D Tuned (16,) L-BFGS",
+      "summary": {
+        "n_seeds": 5,
+        "num_parameters": 97,
+        "converged_runs": 5,
+        "dead_relu_runs": 5,
+        "val_acc_mean": 1.0,
+        "val_acc_std": 0.0,
+        "val_acc_min": 1.0,
+        "val_acc_max": 1.0,
+        "test_acc_mean": 0.998,
+        "test_acc_std": 0.0045,
+        "test_acc_min": 0.99,
+        "test_acc_max": 1.0,
+        "final_loss_mean": 0.0003
+      },
+      "per_seed": [
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "lbfgs",
+          "learning_rate_init": null,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 42,
+          "num_parameters": 97,
+          "n_iter": 16,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": null,
+          "final_loss": 0.000234,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 7,
+          "training_time_seconds": 0.0197,
+          "loss_curve_sample": []
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "lbfgs",
+          "learning_rate_init": null,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 123,
+          "num_parameters": 97,
+          "n_iter": 18,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": null,
+          "final_loss": 0.000266,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 4,
+          "training_time_seconds": 0.0186,
+          "loss_curve_sample": []
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "lbfgs",
+          "learning_rate_init": null,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2024,
+          "num_parameters": 97,
+          "n_iter": 19,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": null,
+          "final_loss": 0.000388,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 6,
+          "training_time_seconds": 0.0206,
+          "loss_curve_sample": []
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "lbfgs",
+          "learning_rate_init": null,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2025,
+          "num_parameters": 97,
+          "n_iter": 20,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": null,
+          "final_loss": 0.000477,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 0.99,
+          "test_precision": 0.9902,
+          "test_recall": 0.99,
+          "test_f1": 0.99,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ],
+          "test_predicted_counts": [
+            51,
+            49
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 6,
+          "training_time_seconds": 0.0203,
+          "loss_curve_sample": []
+        },
+        {
+          "hidden_layer_sizes": [
+            16
+          ],
+          "activation": "relu",
+          "solver": "lbfgs",
+          "learning_rate_init": null,
+          "alpha": 0.001,
+          "max_iter": 1000,
+          "standardized_features": false,
+          "seed": 2026,
+          "num_parameters": 97,
+          "n_iter": 19,
+          "converged": true,
+          "convergence_warning": false,
+          "initial_loss": null,
+          "final_loss": 0.00036,
+          "train_accuracy": 1.0,
+          "val_accuracy": 1.0,
+          "val_precision": 1.0,
+          "val_recall": 1.0,
+          "val_f1": 1.0,
+          "val_confusion_matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              30
+            ]
+          ],
+          "test_accuracy": 1.0,
+          "test_precision": 1.0,
+          "test_recall": 1.0,
+          "test_f1": 1.0,
+          "test_roc_auc": 1.0,
+          "test_confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "test_predicted_counts": [
+            50,
+            50
+          ],
+          "val_predicted_counts": [
+            30,
+            30
+          ],
+          "dead_hidden_units_train": 10,
+          "training_time_seconds": 0.0198,
+          "loss_curve_sample": []
+        }
+      ]
+    }
+  }
+}

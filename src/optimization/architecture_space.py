@@ -47,47 +47,65 @@ class ArchitectureSpace:
         Raises:
             ArchitectureValidationError: If any rule is violated.
         """
+        if config is None:
+            raise ArchitectureValidationError("Configuration cannot be None")
+
         # 1. Qubit bounds
-        if config.num_qubits not in self.qubit_choices:
+        if isinstance(config.num_qubits, bool) or config.num_qubits not in self.qubit_choices:
             raise ArchitectureValidationError(
                 f"num_qubits {config.num_qubits} not in allowed choices {self.qubit_choices}"
             )
 
         # 2. Layer bounds
-        if not (self.layer_min <= config.num_layers <= self.layer_max):
+        if isinstance(config.num_layers, bool) or not isinstance(config.num_layers, int) or not (
+            self.layer_min <= config.num_layers <= self.layer_max
+        ):
             raise ArchitectureValidationError(
                 f"num_layers {config.num_layers} outside [{self.layer_min}, {self.layer_max}]"
             )
 
-        # 3. Rotation gates
-        if len(config.rotation_gates) == 0:
-            raise ArchitectureValidationError("rotation_gates cannot be empty")
-        for rot in config.rotation_gates:
-            if rot.lower() not in ("rx", "ry", "rz"):
+        # 3. Rotation gates (must be non-empty, valid single-qubit rotations, and an allowed combination)
+        if not config.rotation_gates or isinstance(config.rotation_gates, (str, bytes)):
+            raise ArchitectureValidationError("rotation_gates must be a non-empty sequence of gate names")
+        normalized_rotations = tuple(str(rot).lower() for rot in config.rotation_gates)
+        for rot in normalized_rotations:
+            if rot not in ("rx", "ry", "rz"):
                 raise ArchitectureValidationError(f"Invalid rotation gate '{rot}'")
+        allowed_rot_combos = {tuple(r.lower() for r in opt) for opt in self.rotation_gate_options}
+        if normalized_rotations not in allowed_rot_combos:
+            raise ArchitectureValidationError(
+                f"Unsupported rotation_gates combination {config.rotation_gates}. Allowed: {self.rotation_gate_options}"
+            )
 
         # 4. Entanglement type
-        if config.entanglement_type.lower() not in self.entanglement_types:
+        allowed_ent = {e.lower() for e in self.entanglement_types}
+        if not isinstance(config.entanglement_type, str) or config.entanglement_type.lower() not in allowed_ent:
             raise ArchitectureValidationError(
                 f"Invalid entanglement_type '{config.entanglement_type}'. Allowed: {self.entanglement_types}"
             )
 
-        # 5. Entanglement frequency
-        if config.entanglement_freq not in self.entanglement_freq_options and config.entanglement_freq <= 0:
+        # 5. Entanglement frequency (must strictly belong to configured allowed options)
+        if (
+            isinstance(config.entanglement_freq, bool)
+            or not isinstance(config.entanglement_freq, int)
+            or config.entanglement_freq not in self.entanglement_freq_options
+        ):
             raise ArchitectureValidationError(
-                f"Invalid entanglement_freq {config.entanglement_freq}"
+                f"Invalid entanglement_freq {config.entanglement_freq}. Allowed: {self.entanglement_freq_options}"
             )
 
         # 6. Feature rotation
-        if config.feature_rotation.lower() not in ("rx", "ry", "rz"):
+        allowed_feat = {f.lower() for f in self.feature_rotation_options}
+        if not isinstance(config.feature_rotation, str) or config.feature_rotation.lower() not in allowed_feat:
             raise ArchitectureValidationError(
-                f"Invalid feature_rotation '{config.feature_rotation}'"
+                f"Invalid feature_rotation '{config.feature_rotation}'. Allowed: {self.feature_rotation_options}"
             )
 
         # 7. Measurement strategy
-        if config.measurement_strategy.lower() not in ("parity", "single_qubit"):
+        allowed_meas = {m.lower() for m in self.measurement_strategies}
+        if not isinstance(config.measurement_strategy, str) or config.measurement_strategy.lower() not in allowed_meas:
             raise ArchitectureValidationError(
-                f"Invalid measurement_strategy '{config.measurement_strategy}'"
+                f"Invalid measurement_strategy '{config.measurement_strategy}'. Allowed: {self.measurement_strategies}"
             )
 
         return True

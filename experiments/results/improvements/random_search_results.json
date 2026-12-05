@@ -1,0 +1,1586 @@
+{
+  "experiment_id": "RND-MULTI-20261205-120157-8d41a2",
+  "runs": [
+    {
+      "experiment_run_id": "RND-20261205-112424-6ec9e2",
+      "seed": 42,
+      "training_seed_vqc": 51611769,
+      "search_algorithm": "random_search",
+      "total_runtime_seconds": 208.41,
+      "total_evaluation_attempts": 9,
+      "unique_architectures_evaluated": 9,
+      "cache_hits": 0,
+      "failed_evaluations": 0,
+      "best_at_budget_9": {
+        "unique_eval_idx": 6,
+        "arch_id": "arch_21db4e0554",
+        "config": {
+          "num_qubits": 4,
+          "num_layers": 2,
+          "rotation_gates": [
+            "rx",
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "pairwise",
+          "entanglement_freq": 2,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_21db4e0554"
+        },
+        "success": true,
+        "fitness": 0.658667,
+        "val_accuracy": 1.0,
+        "noisy_val_accuracy": 0.9833,
+        "complexity_score": 0.126667,
+        "robustness_score": 0.983333,
+        "circuit_depth": 11,
+        "two_qubit_gates": 1,
+        "total_gates": 41,
+        "num_parameters": 36,
+        "training_time_seconds": 31.86,
+        "elapsed_wall_seconds": 151.2,
+        "test_accuracy": 0.93,
+        "test_f1": 0.9297
+      },
+      "fitness_trajectory": [
+        0.657107,
+        0.657107,
+        0.657107,
+        0.657107,
+        0.657107,
+        0.658667,
+        0.658667,
+        0.658667,
+        0.658667
+      ],
+      "unique_trace": [
+        {
+          "unique_eval_idx": 1,
+          "arch_id": "arch_a1d9c24c2f",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "pairwise",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_a1d9c24c2f"
+          },
+          "success": true,
+          "fitness": 0.657107,
+          "val_accuracy": 0.9833,
+          "noisy_val_accuracy": 0.9167,
+          "complexity_score": 0.07,
+          "robustness_score": 0.932203,
+          "circuit_depth": 7,
+          "two_qubit_gates": 0,
+          "total_gates": 28,
+          "num_parameters": 24,
+          "training_time_seconds": 19.5,
+          "elapsed_wall_seconds": 21.25
+        },
+        {
+          "unique_eval_idx": 2,
+          "arch_id": "arch_6e9feb26c5",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_6e9feb26c5"
+          },
+          "success": true,
+          "fitness": 0.419333,
+          "val_accuracy": 0.5167,
+          "noisy_val_accuracy": 0.5333,
+          "complexity_score": 0.13,
+          "robustness_score": 1.0,
+          "circuit_depth": 8,
+          "two_qubit_gates": 3,
+          "total_gates": 23,
+          "num_parameters": 16,
+          "training_time_seconds": 16.35,
+          "elapsed_wall_seconds": 39.03
+        },
+        {
+          "unique_eval_idx": 3,
+          "arch_id": "arch_72d9df74d5",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_72d9df74d5"
+          },
+          "success": true,
+          "fitness": 0.628885,
+          "val_accuracy": 0.9667,
+          "noisy_val_accuracy": 0.95,
+          "complexity_score": 0.17,
+          "robustness_score": 0.982759,
+          "circuit_depth": 12,
+          "two_qubit_gates": 3,
+          "total_gates": 39,
+          "num_parameters": 32,
+          "training_time_seconds": 28.85,
+          "elapsed_wall_seconds": 69.87
+        },
+        {
+          "unique_eval_idx": 4,
+          "arch_id": "arch_8f1d6835d1",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_8f1d6835d1"
+          },
+          "success": true,
+          "fitness": 0.489667,
+          "val_accuracy": 0.6333,
+          "noisy_val_accuracy": 0.6333,
+          "complexity_score": 0.09,
+          "robustness_score": 1.0,
+          "circuit_depth": 9,
+          "two_qubit_gates": 0,
+          "total_gates": 36,
+          "num_parameters": 32,
+          "training_time_seconds": 23.69,
+          "elapsed_wall_seconds": 95.48
+        },
+        {
+          "unique_eval_idx": 5,
+          "arch_id": "arch_3b68975425",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "ry"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_3b68975425"
+          },
+          "success": true,
+          "fitness": 0.553667,
+          "val_accuracy": 0.8333,
+          "noisy_val_accuracy": 0.8333,
+          "complexity_score": 0.21,
+          "robustness_score": 1.0,
+          "circuit_depth": 11,
+          "two_qubit_gates": 6,
+          "total_gates": 30,
+          "num_parameters": 20,
+          "training_time_seconds": 19.66,
+          "elapsed_wall_seconds": 116.8
+        },
+        {
+          "unique_eval_idx": 6,
+          "arch_id": "arch_21db4e0554",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "pairwise",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_21db4e0554"
+          },
+          "success": true,
+          "fitness": 0.658667,
+          "val_accuracy": 1.0,
+          "noisy_val_accuracy": 0.9833,
+          "complexity_score": 0.126667,
+          "robustness_score": 0.983333,
+          "circuit_depth": 11,
+          "two_qubit_gates": 1,
+          "total_gates": 41,
+          "num_parameters": 36,
+          "training_time_seconds": 31.86,
+          "elapsed_wall_seconds": 151.2
+        },
+        {
+          "unique_eval_idx": 7,
+          "arch_id": "arch_ba6766ab78",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_ba6766ab78"
+          },
+          "success": true,
+          "fitness": 0.512333,
+          "val_accuracy": 0.6667,
+          "noisy_val_accuracy": 0.7,
+          "complexity_score": 0.07,
+          "robustness_score": 1.0,
+          "circuit_depth": 7,
+          "two_qubit_gates": 0,
+          "total_gates": 28,
+          "num_parameters": 24,
+          "training_time_seconds": 21.9,
+          "elapsed_wall_seconds": 174.97
+        },
+        {
+          "unique_eval_idx": 8,
+          "arch_id": "arch_fa8bcb5553",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_fa8bcb5553"
+          },
+          "success": true,
+          "fitness": 0.656491,
+          "val_accuracy": 0.95,
+          "noisy_val_accuracy": 0.9333,
+          "complexity_score": 0.05,
+          "robustness_score": 0.982456,
+          "circuit_depth": 5,
+          "two_qubit_gates": 0,
+          "total_gates": 20,
+          "num_parameters": 16,
+          "training_time_seconds": 14.61,
+          "elapsed_wall_seconds": 191.02
+        },
+        {
+          "unique_eval_idx": 9,
+          "arch_id": "arch_5044c7e486",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "pairwise",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_5044c7e486"
+          },
+          "success": true,
+          "fitness": 0.643333,
+          "val_accuracy": 0.9167,
+          "noisy_val_accuracy": 0.9167,
+          "complexity_score": 0.05,
+          "robustness_score": 1.0,
+          "circuit_depth": 5,
+          "two_qubit_gates": 0,
+          "total_gates": 20,
+          "num_parameters": 16,
+          "training_time_seconds": 15.95,
+          "elapsed_wall_seconds": 208.41
+        }
+      ]
+    },
+    {
+      "experiment_run_id": "RND-20261205-113334-5088c8",
+      "seed": 123,
+      "training_seed_vqc": 1890631426,
+      "search_algorithm": "random_search",
+      "total_runtime_seconds": 270.84,
+      "total_evaluation_attempts": 9,
+      "unique_architectures_evaluated": 9,
+      "cache_hits": 0,
+      "failed_evaluations": 0,
+      "best_at_budget_9": {
+        "unique_eval_idx": 4,
+        "arch_id": "arch_41cf1dd8b7",
+        "config": {
+          "num_qubits": 4,
+          "num_layers": 2,
+          "rotation_gates": [
+            "rx",
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "none",
+          "entanglement_freq": 2,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_41cf1dd8b7"
+        },
+        "success": true,
+        "fitness": 0.636667,
+        "val_accuracy": 0.9333,
+        "noisy_val_accuracy": 0.9333,
+        "complexity_score": 0.1,
+        "robustness_score": 1.0,
+        "circuit_depth": 10,
+        "two_qubit_gates": 0,
+        "total_gates": 40,
+        "num_parameters": 36,
+        "training_time_seconds": 24.93,
+        "elapsed_wall_seconds": 105.14,
+        "test_accuracy": 0.94,
+        "test_f1": 0.9399
+      },
+      "fitness_trajectory": [
+        0.607667,
+        0.607667,
+        0.607667,
+        0.636667,
+        0.636667,
+        0.636667,
+        0.636667,
+        0.636667,
+        0.636667
+      ],
+      "unique_trace": [
+        {
+          "unique_eval_idx": 1,
+          "arch_id": "arch_5c061ef648",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_5c061ef648"
+          },
+          "success": true,
+          "fitness": 0.607667,
+          "val_accuracy": 0.9333,
+          "noisy_val_accuracy": 0.9333,
+          "complexity_score": 0.196667,
+          "robustness_score": 1.0,
+          "circuit_depth": 13,
+          "two_qubit_gates": 4,
+          "total_gates": 40,
+          "num_parameters": 32,
+          "training_time_seconds": 23.28,
+          "elapsed_wall_seconds": 25.16
+        },
+        {
+          "unique_eval_idx": 2,
+          "arch_id": "arch_b8a1d91abf",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_b8a1d91abf"
+          },
+          "success": true,
+          "fitness": 0.435,
+          "val_accuracy": 0.5,
+          "noisy_val_accuracy": 0.5167,
+          "complexity_score": 0.05,
+          "robustness_score": 1.0,
+          "circuit_depth": 5,
+          "two_qubit_gates": 0,
+          "total_gates": 20,
+          "num_parameters": 16,
+          "training_time_seconds": 12.81,
+          "elapsed_wall_seconds": 39.34
+        },
+        {
+          "unique_eval_idx": 3,
+          "arch_id": "arch_9c50850af2",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_9c50850af2"
+          },
+          "success": true,
+          "fitness": 0.507667,
+          "val_accuracy": 0.8333,
+          "noisy_val_accuracy": 0.8167,
+          "complexity_score": 0.35,
+          "robustness_score": 0.98,
+          "circuit_depth": 20,
+          "two_qubit_gates": 9,
+          "total_gates": 61,
+          "num_parameters": 48,
+          "training_time_seconds": 36.06,
+          "elapsed_wall_seconds": 77.92
+        },
+        {
+          "unique_eval_idx": 4,
+          "arch_id": "arch_41cf1dd8b7",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_41cf1dd8b7"
+          },
+          "success": true,
+          "fitness": 0.636667,
+          "val_accuracy": 0.9333,
+          "noisy_val_accuracy": 0.9333,
+          "complexity_score": 0.1,
+          "robustness_score": 1.0,
+          "circuit_depth": 10,
+          "two_qubit_gates": 0,
+          "total_gates": 40,
+          "num_parameters": 36,
+          "training_time_seconds": 24.93,
+          "elapsed_wall_seconds": 105.14
+        },
+        {
+          "unique_eval_idx": 5,
+          "arch_id": "arch_e57bed6b6f",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 5,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "pairwise",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_e57bed6b6f"
+          },
+          "success": true,
+          "fitness": 0.610333,
+          "val_accuracy": 0.9667,
+          "noisy_val_accuracy": 0.9833,
+          "complexity_score": 0.243333,
+          "robustness_score": 1.0,
+          "circuit_depth": 21,
+          "two_qubit_gates": 2,
+          "total_gates": 78,
+          "num_parameters": 72,
+          "training_time_seconds": 49.03,
+          "elapsed_wall_seconds": 158.09
+        },
+        {
+          "unique_eval_idx": 6,
+          "arch_id": "arch_8e9b9ea96d",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_8e9b9ea96d"
+          },
+          "success": true,
+          "fitness": 0.531314,
+          "val_accuracy": 0.85,
+          "noisy_val_accuracy": 0.7833,
+          "complexity_score": 0.26,
+          "robustness_score": 0.921569,
+          "circuit_depth": 16,
+          "two_qubit_gates": 6,
+          "total_gates": 50,
+          "num_parameters": 40,
+          "training_time_seconds": 35.57,
+          "elapsed_wall_seconds": 196.18
+        },
+        {
+          "unique_eval_idx": 7,
+          "arch_id": "arch_31673e4ca9",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_31673e4ca9"
+          },
+          "success": true,
+          "fitness": 0.585095,
+          "val_accuracy": 0.9333,
+          "noisy_val_accuracy": 0.9167,
+          "complexity_score": 0.26,
+          "robustness_score": 0.982143,
+          "circuit_depth": 16,
+          "two_qubit_gates": 6,
+          "total_gates": 50,
+          "num_parameters": 40,
+          "training_time_seconds": 35.79,
+          "elapsed_wall_seconds": 234.66
+        },
+        {
+          "unique_eval_idx": 8,
+          "arch_id": "arch_b5f63628da",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_b5f63628da"
+          },
+          "success": true,
+          "fitness": 0.537333,
+          "val_accuracy": 0.7167,
+          "noisy_val_accuracy": 0.7167,
+          "complexity_score": 0.07,
+          "robustness_score": 1.0,
+          "circuit_depth": 7,
+          "two_qubit_gates": 0,
+          "total_gates": 28,
+          "num_parameters": 24,
+          "training_time_seconds": 22.75,
+          "elapsed_wall_seconds": 259.18
+        },
+        {
+          "unique_eval_idx": 9,
+          "arch_id": "arch_68e36ef298",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "ry"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_68e36ef298"
+          },
+          "success": true,
+          "fitness": 0.516,
+          "val_accuracy": 0.65,
+          "noisy_val_accuracy": 0.65,
+          "complexity_score": 0.03,
+          "robustness_score": 1.0,
+          "circuit_depth": 3,
+          "two_qubit_gates": 0,
+          "total_gates": 12,
+          "num_parameters": 8,
+          "training_time_seconds": 10.4,
+          "elapsed_wall_seconds": 270.84
+        }
+      ]
+    },
+    {
+      "experiment_run_id": "RND-20261205-114224-e724ac",
+      "seed": 2024,
+      "training_seed_vqc": 877070223,
+      "search_algorithm": "random_search",
+      "total_runtime_seconds": 229.87,
+      "total_evaluation_attempts": 9,
+      "unique_architectures_evaluated": 9,
+      "cache_hits": 0,
+      "failed_evaluations": 0,
+      "best_at_budget_9": {
+        "unique_eval_idx": 1,
+        "arch_id": "arch_863c380acd",
+        "config": {
+          "num_qubits": 4,
+          "num_layers": 1,
+          "rotation_gates": [
+            "rx",
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "linear",
+          "entanglement_freq": 1,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_863c380acd"
+        },
+        "success": true,
+        "fitness": 0.655,
+        "val_accuracy": 1.0,
+        "noisy_val_accuracy": 1.0,
+        "complexity_score": 0.15,
+        "robustness_score": 1.0,
+        "circuit_depth": 10,
+        "two_qubit_gates": 3,
+        "total_gates": 31,
+        "num_parameters": 24,
+        "training_time_seconds": 20.68,
+        "elapsed_wall_seconds": 22.47,
+        "test_accuracy": 0.52,
+        "test_f1": 0.3763
+      },
+      "fitness_trajectory": [
+        0.655,
+        0.655,
+        0.655,
+        0.655,
+        0.655,
+        0.655,
+        0.655,
+        0.655,
+        0.655
+      ],
+      "unique_trace": [
+        {
+          "unique_eval_idx": 1,
+          "arch_id": "arch_863c380acd",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_863c380acd"
+          },
+          "success": true,
+          "fitness": 0.655,
+          "val_accuracy": 1.0,
+          "noisy_val_accuracy": 1.0,
+          "complexity_score": 0.15,
+          "robustness_score": 1.0,
+          "circuit_depth": 10,
+          "two_qubit_gates": 3,
+          "total_gates": 31,
+          "num_parameters": 24,
+          "training_time_seconds": 20.68,
+          "elapsed_wall_seconds": 22.47
+        },
+        {
+          "unique_eval_idx": 2,
+          "arch_id": "arch_e06aba29c5",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_e06aba29c5"
+          },
+          "success": true,
+          "fitness": 0.463333,
+          "val_accuracy": 0.7667,
+          "noisy_val_accuracy": 0.8,
+          "complexity_score": 0.4,
+          "robustness_score": 1.0,
+          "circuit_depth": 20,
+          "two_qubit_gates": 12,
+          "total_gates": 56,
+          "num_parameters": 40,
+          "training_time_seconds": 35.5,
+          "elapsed_wall_seconds": 60.39
+        },
+        {
+          "unique_eval_idx": 3,
+          "arch_id": "arch_3b93bf417d",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_3b93bf417d"
+          },
+          "success": true,
+          "fitness": 0.441,
+          "val_accuracy": 0.5,
+          "noisy_val_accuracy": 0.5833,
+          "complexity_score": 0.03,
+          "robustness_score": 1.0,
+          "circuit_depth": 3,
+          "two_qubit_gates": 0,
+          "total_gates": 12,
+          "num_parameters": 8,
+          "training_time_seconds": 9.74,
+          "elapsed_wall_seconds": 71.36
+        },
+        {
+          "unique_eval_idx": 4,
+          "arch_id": "arch_531c2ca9f4",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_531c2ca9f4"
+          },
+          "success": true,
+          "fitness": 0.401121,
+          "val_accuracy": 0.7333,
+          "noisy_val_accuracy": 0.7167,
+          "complexity_score": 0.536667,
+          "robustness_score": 0.977273,
+          "circuit_depth": 27,
+          "two_qubit_gates": 16,
+          "total_gates": 60,
+          "num_parameters": 40,
+          "training_time_seconds": 37.64,
+          "elapsed_wall_seconds": 111.77
+        },
+        {
+          "unique_eval_idx": 5,
+          "arch_id": "arch_e3af7e3c4b",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_e3af7e3c4b"
+          },
+          "success": true,
+          "fitness": 0.573667,
+          "val_accuracy": 0.9333,
+          "noisy_val_accuracy": 0.9333,
+          "complexity_score": 0.31,
+          "robustness_score": 1.0,
+          "circuit_depth": 16,
+          "two_qubit_gates": 9,
+          "total_gates": 45,
+          "num_parameters": 32,
+          "training_time_seconds": 29.69,
+          "elapsed_wall_seconds": 143.61
+        },
+        {
+          "unique_eval_idx": 6,
+          "arch_id": "arch_3ecace261e",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_3ecace261e"
+          },
+          "success": true,
+          "fitness": 0.627593,
+          "val_accuracy": 0.9,
+          "noisy_val_accuracy": 0.8667,
+          "complexity_score": 0.05,
+          "robustness_score": 0.962963,
+          "circuit_depth": 5,
+          "two_qubit_gates": 0,
+          "total_gates": 20,
+          "num_parameters": 16,
+          "training_time_seconds": 15.06,
+          "elapsed_wall_seconds": 160.27
+        },
+        {
+          "unique_eval_idx": 7,
+          "arch_id": "arch_663bac4bf6",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_663bac4bf6"
+          },
+          "success": true,
+          "fitness": 0.649667,
+          "val_accuracy": 1.0,
+          "noisy_val_accuracy": 0.9833,
+          "complexity_score": 0.156667,
+          "robustness_score": 0.983333,
+          "circuit_depth": 9,
+          "two_qubit_gates": 4,
+          "total_gates": 24,
+          "num_parameters": 16,
+          "training_time_seconds": 16.86,
+          "elapsed_wall_seconds": 178.71
+        },
+        {
+          "unique_eval_idx": 8,
+          "arch_id": "arch_67e314294c",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_67e314294c"
+          },
+          "success": true,
+          "fitness": 0.584949,
+          "val_accuracy": 0.8667,
+          "noisy_val_accuracy": 0.8,
+          "complexity_score": 0.11,
+          "robustness_score": 0.923077,
+          "circuit_depth": 11,
+          "two_qubit_gates": 0,
+          "total_gates": 44,
+          "num_parameters": 40,
+          "training_time_seconds": 27.47,
+          "elapsed_wall_seconds": 208.08
+        },
+        {
+          "unique_eval_idx": 9,
+          "arch_id": "arch_0185eca9bd",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_0185eca9bd"
+          },
+          "success": true,
+          "fitness": 0.573333,
+          "val_accuracy": 0.9167,
+          "noisy_val_accuracy": 0.9333,
+          "complexity_score": 0.283333,
+          "robustness_score": 1.0,
+          "circuit_depth": 15,
+          "two_qubit_gates": 8,
+          "total_gates": 36,
+          "num_parameters": 24,
+          "training_time_seconds": 20.05,
+          "elapsed_wall_seconds": 229.87
+        }
+      ]
+    },
+    {
+      "experiment_run_id": "RND-20261205-115013-7f1e67",
+      "seed": 2025,
+      "training_seed_vqc": 76873487,
+      "search_algorithm": "random_search",
+      "total_runtime_seconds": 209.78,
+      "total_evaluation_attempts": 9,
+      "unique_architectures_evaluated": 9,
+      "cache_hits": 0,
+      "failed_evaluations": 0,
+      "best_at_budget_9": {
+        "unique_eval_idx": 1,
+        "arch_id": "arch_7055e3ef89",
+        "config": {
+          "num_qubits": 4,
+          "num_layers": 1,
+          "rotation_gates": [
+            "ry",
+            "rz"
+          ],
+          "entanglement_type": "linear",
+          "entanglement_freq": 2,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_7055e3ef89"
+        },
+        "success": true,
+        "fitness": 0.664885,
+        "val_accuracy": 0.9667,
+        "noisy_val_accuracy": 0.95,
+        "complexity_score": 0.05,
+        "robustness_score": 0.982759,
+        "circuit_depth": 5,
+        "two_qubit_gates": 0,
+        "total_gates": 20,
+        "num_parameters": 16,
+        "training_time_seconds": 12.37,
+        "elapsed_wall_seconds": 13.75,
+        "test_accuracy": 0.55,
+        "test_f1": 0.55
+      },
+      "fitness_trajectory": [
+        0.664885,
+        0.664885,
+        0.664885,
+        0.664885,
+        0.664885,
+        0.664885,
+        0.664885,
+        0.664885,
+        0.664885
+      ],
+      "unique_trace": [
+        {
+          "unique_eval_idx": 1,
+          "arch_id": "arch_7055e3ef89",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_7055e3ef89"
+          },
+          "success": true,
+          "fitness": 0.664885,
+          "val_accuracy": 0.9667,
+          "noisy_val_accuracy": 0.95,
+          "complexity_score": 0.05,
+          "robustness_score": 0.982759,
+          "circuit_depth": 5,
+          "two_qubit_gates": 0,
+          "total_gates": 20,
+          "num_parameters": 16,
+          "training_time_seconds": 12.37,
+          "elapsed_wall_seconds": 13.75
+        },
+        {
+          "unique_eval_idx": 2,
+          "arch_id": "arch_8f1d6835d1",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_8f1d6835d1"
+          },
+          "success": true,
+          "fitness": 0.614667,
+          "val_accuracy": 0.8833,
+          "noisy_val_accuracy": 0.9167,
+          "complexity_score": 0.09,
+          "robustness_score": 1.0,
+          "circuit_depth": 9,
+          "two_qubit_gates": 0,
+          "total_gates": 36,
+          "num_parameters": 32,
+          "training_time_seconds": 20.94,
+          "elapsed_wall_seconds": 36.54
+        },
+        {
+          "unique_eval_idx": 3,
+          "arch_id": "arch_482c43f241",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "ry"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_482c43f241"
+          },
+          "success": true,
+          "fitness": 0.624,
+          "val_accuracy": 1.0,
+          "noisy_val_accuracy": 1.0,
+          "complexity_score": 0.253333,
+          "robustness_score": 1.0,
+          "circuit_depth": 12,
+          "two_qubit_gates": 8,
+          "total_gates": 24,
+          "num_parameters": 12,
+          "training_time_seconds": 13.66,
+          "elapsed_wall_seconds": 51.56
+        },
+        {
+          "unique_eval_idx": 4,
+          "arch_id": "arch_423938aba1",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "ry"
+            ],
+            "entanglement_type": "pairwise",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_423938aba1"
+          },
+          "success": true,
+          "fitness": 0.663333,
+          "val_accuracy": 0.9667,
+          "noisy_val_accuracy": 0.9667,
+          "complexity_score": 0.066667,
+          "robustness_score": 1.0,
+          "circuit_depth": 5,
+          "two_qubit_gates": 1,
+          "total_gates": 17,
+          "num_parameters": 12,
+          "training_time_seconds": 11.0,
+          "elapsed_wall_seconds": 63.84
+        },
+        {
+          "unique_eval_idx": 5,
+          "arch_id": "arch_2185e84f0b",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 5,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "pairwise",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_2185e84f0b"
+          },
+          "success": true,
+          "fitness": 0.604524,
+          "val_accuracy": 0.9333,
+          "noisy_val_accuracy": 0.9,
+          "complexity_score": 0.183333,
+          "robustness_score": 0.964286,
+          "circuit_depth": 15,
+          "two_qubit_gates": 2,
+          "total_gates": 54,
+          "num_parameters": 48,
+          "training_time_seconds": 29.27,
+          "elapsed_wall_seconds": 95.26
+        },
+        {
+          "unique_eval_idx": 6,
+          "arch_id": "arch_91d1a9c341",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_91d1a9c341"
+          },
+          "success": true,
+          "fitness": 0.582333,
+          "val_accuracy": 0.8667,
+          "noisy_val_accuracy": 0.8833,
+          "complexity_score": 0.17,
+          "robustness_score": 1.0,
+          "circuit_depth": 12,
+          "two_qubit_gates": 3,
+          "total_gates": 39,
+          "num_parameters": 32,
+          "training_time_seconds": 22.23,
+          "elapsed_wall_seconds": 119.49
+        },
+        {
+          "unique_eval_idx": 7,
+          "arch_id": "arch_e5b152bd58",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_e5b152bd58"
+          },
+          "success": true,
+          "fitness": 0.544893,
+          "val_accuracy": 0.8833,
+          "noisy_val_accuracy": 0.8667,
+          "complexity_score": 0.31,
+          "robustness_score": 0.981132,
+          "circuit_depth": 21,
+          "two_qubit_gates": 6,
+          "total_gates": 70,
+          "num_parameters": 60,
+          "training_time_seconds": 38.15,
+          "elapsed_wall_seconds": 160.26
+        },
+        {
+          "unique_eval_idx": 8,
+          "arch_id": "arch_b182f7f475",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_b182f7f475"
+          },
+          "success": true,
+          "fitness": 0.434833,
+          "val_accuracy": 0.8,
+          "noisy_val_accuracy": 0.7833,
+          "complexity_score": 0.536667,
+          "robustness_score": 0.979167,
+          "circuit_depth": 27,
+          "two_qubit_gates": 16,
+          "total_gates": 60,
+          "num_parameters": 40,
+          "training_time_seconds": 32.52,
+          "elapsed_wall_seconds": 195.07
+        },
+        {
+          "unique_eval_idx": 9,
+          "arch_id": "arch_f25f0ce270",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "none",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_f25f0ce270"
+          },
+          "success": true,
+          "fitness": 0.593333,
+          "val_accuracy": 0.8167,
+          "noisy_val_accuracy": 0.8333,
+          "complexity_score": 0.05,
+          "robustness_score": 1.0,
+          "circuit_depth": 5,
+          "two_qubit_gates": 0,
+          "total_gates": 20,
+          "num_parameters": 16,
+          "training_time_seconds": 13.21,
+          "elapsed_wall_seconds": 209.78
+        }
+      ]
+    },
+    {
+      "experiment_run_id": "RND-20261205-115838-20161a",
+      "seed": 2026,
+      "training_seed_vqc": 618590785,
+      "search_algorithm": "random_search",
+      "total_runtime_seconds": 185.14,
+      "total_evaluation_attempts": 9,
+      "unique_architectures_evaluated": 9,
+      "cache_hits": 0,
+      "failed_evaluations": 0,
+      "best_at_budget_9": {
+        "unique_eval_idx": 7,
+        "arch_id": "arch_6327d7bcb8",
+        "config": {
+          "num_qubits": 4,
+          "num_layers": 1,
+          "rotation_gates": [
+            "rx",
+            "ry"
+          ],
+          "entanglement_type": "circular",
+          "entanglement_freq": 2,
+          "feature_rotation": "ry",
+          "measurement_strategy": "parity",
+          "arch_id": "arch_6327d7bcb8"
+        },
+        "success": true,
+        "fitness": 0.649474,
+        "val_accuracy": 0.95,
+        "noisy_val_accuracy": 0.9,
+        "complexity_score": 0.05,
+        "robustness_score": 0.947368,
+        "circuit_depth": 5,
+        "two_qubit_gates": 0,
+        "total_gates": 20,
+        "num_parameters": 16,
+        "training_time_seconds": 8.99,
+        "elapsed_wall_seconds": 140.33,
+        "test_accuracy": 0.95,
+        "test_f1": 0.95
+      },
+      "fitness_trajectory": [
+        0.613277,
+        0.613277,
+        0.613277,
+        0.613277,
+        0.613277,
+        0.613277,
+        0.649474,
+        0.649474,
+        0.649474
+      ],
+      "unique_trace": [
+        {
+          "unique_eval_idx": 1,
+          "arch_id": "arch_7843ff35c8",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_7843ff35c8"
+          },
+          "success": true,
+          "fitness": 0.613277,
+          "val_accuracy": 0.9833,
+          "noisy_val_accuracy": 0.9667,
+          "complexity_score": 0.25,
+          "robustness_score": 0.983051,
+          "circuit_depth": 15,
+          "two_qubit_gates": 6,
+          "total_gates": 46,
+          "num_parameters": 36,
+          "training_time_seconds": 27.25,
+          "elapsed_wall_seconds": 29.29
+        },
+        {
+          "unique_eval_idx": 2,
+          "arch_id": "arch_de4a8f2378",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_de4a8f2378"
+          },
+          "success": true,
+          "fitness": 0.459667,
+          "val_accuracy": 0.6333,
+          "noisy_val_accuracy": 0.6667,
+          "complexity_score": 0.19,
+          "robustness_score": 1.0,
+          "circuit_depth": 9,
+          "two_qubit_gates": 6,
+          "total_gates": 22,
+          "num_parameters": 12,
+          "training_time_seconds": 13.03,
+          "elapsed_wall_seconds": 43.74
+        },
+        {
+          "unique_eval_idx": 3,
+          "arch_id": "arch_8e9b9ea96d",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 4,
+            "rotation_gates": [
+              "rx",
+              "rz"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_8e9b9ea96d"
+          },
+          "success": true,
+          "fitness": 0.522,
+          "val_accuracy": 0.8,
+          "noisy_val_accuracy": 0.8167,
+          "complexity_score": 0.26,
+          "robustness_score": 1.0,
+          "circuit_depth": 16,
+          "two_qubit_gates": 6,
+          "total_gates": 50,
+          "num_parameters": 40,
+          "training_time_seconds": 29.05,
+          "elapsed_wall_seconds": 74.89
+        },
+        {
+          "unique_eval_idx": 4,
+          "arch_id": "arch_145d55cae8",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "rz"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_145d55cae8"
+          },
+          "success": true,
+          "fitness": 0.589,
+          "val_accuracy": 1.0,
+          "noisy_val_accuracy": 1.0,
+          "complexity_score": 0.37,
+          "robustness_score": 1.0,
+          "circuit_depth": 17,
+          "two_qubit_gates": 12,
+          "total_gates": 32,
+          "num_parameters": 16,
+          "training_time_seconds": 17.69,
+          "elapsed_wall_seconds": 94.14
+        },
+        {
+          "unique_eval_idx": 5,
+          "arch_id": "arch_0ce1fa7b6a",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "linear",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_0ce1fa7b6a"
+          },
+          "success": true,
+          "fitness": 0.609,
+          "val_accuracy": 0.95,
+          "noisy_val_accuracy": 0.95,
+          "complexity_score": 0.22,
+          "robustness_score": 1.0,
+          "circuit_depth": 12,
+          "two_qubit_gates": 6,
+          "total_gates": 34,
+          "num_parameters": 24,
+          "training_time_seconds": 19.77,
+          "elapsed_wall_seconds": 115.46
+        },
+        {
+          "unique_eval_idx": 6,
+          "arch_id": "arch_482c43f241",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "ry"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_482c43f241"
+          },
+          "success": true,
+          "fitness": 0.607333,
+          "val_accuracy": 0.9667,
+          "noisy_val_accuracy": 0.9667,
+          "complexity_score": 0.253333,
+          "robustness_score": 1.0,
+          "circuit_depth": 12,
+          "two_qubit_gates": 8,
+          "total_gates": 24,
+          "num_parameters": 12,
+          "training_time_seconds": 13.29,
+          "elapsed_wall_seconds": 130.09
+        },
+        {
+          "unique_eval_idx": 7,
+          "arch_id": "arch_6327d7bcb8",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 1,
+            "rotation_gates": [
+              "rx",
+              "ry"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_6327d7bcb8"
+          },
+          "success": true,
+          "fitness": 0.649474,
+          "val_accuracy": 0.95,
+          "noisy_val_accuracy": 0.9,
+          "complexity_score": 0.05,
+          "robustness_score": 0.947368,
+          "circuit_depth": 5,
+          "two_qubit_gates": 0,
+          "total_gates": 20,
+          "num_parameters": 16,
+          "training_time_seconds": 8.99,
+          "elapsed_wall_seconds": 140.33
+        },
+        {
+          "unique_eval_idx": 8,
+          "arch_id": "arch_4843a4e23f",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 3,
+            "rotation_gates": [
+              "rx",
+              "ry",
+              "rz"
+            ],
+            "entanglement_type": "pairwise",
+            "entanglement_freq": 1,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_4843a4e23f"
+          },
+          "success": true,
+          "fitness": 0.618667,
+          "val_accuracy": 0.9833,
+          "noisy_val_accuracy": 0.9833,
+          "complexity_score": 0.243333,
+          "robustness_score": 1.0,
+          "circuit_depth": 16,
+          "two_qubit_gates": 5,
+          "total_gates": 57,
+          "num_parameters": 48,
+          "training_time_seconds": 28.61,
+          "elapsed_wall_seconds": 171.59
+        },
+        {
+          "unique_eval_idx": 9,
+          "arch_id": "arch_0be2f5f766",
+          "config": {
+            "num_qubits": 4,
+            "num_layers": 2,
+            "rotation_gates": [
+              "rz"
+            ],
+            "entanglement_type": "circular",
+            "entanglement_freq": 2,
+            "feature_rotation": "ry",
+            "measurement_strategy": "parity",
+            "arch_id": "arch_0be2f5f766"
+          },
+          "success": true,
+          "fitness": 0.297667,
+          "val_accuracy": 0.2833,
+          "noisy_val_accuracy": 0.2833,
+          "complexity_score": 0.146667,
+          "robustness_score": 1.0,
+          "circuit_depth": 8,
+          "two_qubit_gates": 4,
+          "total_gates": 20,
+          "num_parameters": 12,
+          "training_time_seconds": 12.17,
+          "elapsed_wall_seconds": 185.14
+        }
+      ]
+    }
+  ]
+}

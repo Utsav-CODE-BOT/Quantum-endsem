@@ -1,0 +1,150 @@
+{
+  "experiment_id": "SEARCH-CMP-20261205-120157-71e397",
+  "summary": {
+    "n_seeds": 5,
+    "seeds": [
+      42,
+      123,
+      2024,
+      2025,
+      2026
+    ],
+    "random_search_budget9": {
+      "best_fitness": {
+        "mean": 0.652939,
+        "std": 0.010684,
+        "min": 0.636667,
+        "max": 0.664885
+      },
+      "val_accuracy": {
+        "mean": 0.97,
+        "std": 0.029824,
+        "min": 0.9333,
+        "max": 1.0
+      },
+      "test_accuracy": {
+        "mean": 0.778,
+        "std": 0.222194,
+        "min": 0.52,
+        "max": 0.95
+      },
+      "cx_gates": {
+        "mean": 0.8,
+        "std": 1.30384,
+        "min": 0.0,
+        "max": 3.0
+      },
+      "depth": {
+        "mean": 8.2,
+        "std": 2.949576,
+        "min": 5.0,
+        "max": 11.0
+      },
+      "runtime_seconds": {
+        "mean": 220.808,
+        "std": 32.14364,
+        "min": 185.14,
+        "max": 270.84
+      }
+    },
+    "evolutionary_search_budget9": {
+      "best_fitness": {
+        "mean": 0.636572,
+        "std": 0.022044,
+        "min": 0.611524,
+        "max": 0.661
+      },
+      "val_accuracy": {
+        "mean": 0.95332,
+        "std": 0.044729,
+        "min": 0.9,
+        "max": 1.0
+      },
+      "test_accuracy": {
+        "mean": 0.792,
+        "std": 0.164225,
+        "min": 0.58,
+        "max": 0.97
+      },
+      "cx_gates": {
+        "mean": 1.6,
+        "std": 1.81659,
+        "min": 0.0,
+        "max": 4.0
+      },
+      "depth": {
+        "mean": 10.0,
+        "std": 3.535534,
+        "min": 7.0,
+        "max": 16.0
+      },
+      "runtime_seconds": {
+        "mean": 244.022,
+        "std": 48.937469,
+        "min": 186.12,
+        "max": 309.92
+      }
+    },
+    "evolutionary_search_full_3gen": {
+      "best_fitness": {
+        "mean": 0.636572,
+        "std": 0.022044,
+        "min": 0.611524,
+        "max": 0.661
+      },
+      "val_accuracy": {
+        "mean": 0.95332,
+        "std": 0.044729,
+        "min": 0.9,
+        "max": 1.0
+      },
+      "test_accuracy": {
+        "mean": 0.792,
+        "std": 0.164225,
+        "min": 0.58,
+        "max": 0.97
+      },
+      "cx_gates": {
+        "mean": 1.6,
+        "std": 1.81659,
+        "min": 0.0,
+        "max": 4.0
+      },
+      "depth": {
+        "mean": 10.0,
+        "std": 3.535534,
+        "min": 7.0,
+        "max": 16.0
+      },
+      "unique_evaluations": {
+        "mean": 9.0,
+        "std": 1.0,
+        "min": 8.0,
+        "max": 10.0
+      },
+      "cache_hits": {
+        "mean": 9.0,
+        "std": 1.0,
+        "min": 8.0,
+        "max": 10.0
+      },
+      "runtime_seconds": {
+        "mean": 253.75,
+        "std": 42.854187,
+        "min": 206.0,
+        "max": 309.92
+      },
+      "improved_after_gen1_count": 1
+    },
+    "head_to_head_at_budget9": {
+      "evolutionary_wins": 0,
+      "ties": 0,
+      "random_wins": 5
+    },
+    "head_to_head_full_3gen_vs_random9": {
+      "evolutionary_wins": 0,
+      "ties": 0,
+      "random_wins": 5
+    }
+  }
+}

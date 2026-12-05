@@ -139,7 +139,7 @@ def create_pareto_scatter(
             )
         )
 
-    return _apply_dark_theme(fig, "Pareto Frontier: Accuracy vs Circuit Depth", xlabel="Circuit Depth (Lower is Better)", ylabel="Validation Accuracy (%)")
+    return _apply_dark_theme(fig, "Resource-Accuracy Trade-off: Validation Accuracy vs Circuit Depth", xlabel="Circuit Depth (Lower is Better)", ylabel="Validation Accuracy (%)")
 
 
 def create_model_comparison_bar(records: Sequence[dict[str, Any]]) -> go.Figure:

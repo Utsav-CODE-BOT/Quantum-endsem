@@ -1,0 +1,102 @@
+{
+  "experiment_id": "RES-ACC-20261205-121333-86c818",
+  "standardized_models": [
+    {
+      "label": "Fixed Shallow VQC",
+      "val_accuracy": 1.0,
+      "test_accuracy": 0.99,
+      "circuit_depth": 6,
+      "two_qubit_gates": 3,
+      "total_gates": 15,
+      "num_parameters": 8,
+      "complexity_score": 0.11,
+      "nd_cx": true,
+      "nd_depth": true,
+      "nd_complexity": true,
+      "nd_3d_acc_cx_depth": true,
+      "val_nd_cx": true,
+      "val_nd_depth": true,
+      "val_nd_complexity": true
+    },
+    {
+      "label": "Fixed Standard VQC",
+      "val_accuracy": 0.9833,
+      "test_accuracy": 0.95,
+      "circuit_depth": 12,
+      "two_qubit_gates": 6,
+      "total_gates": 34,
+      "num_parameters": 24,
+      "complexity_score": 0.22,
+      "nd_cx": false,
+      "nd_depth": false,
+      "nd_complexity": false,
+      "nd_3d_acc_cx_depth": false,
+      "val_nd_cx": false,
+      "val_nd_depth": false,
+      "val_nd_complexity": false
+    },
+    {
+      "label": "Fixed Deep VQC",
+      "val_accuracy": 0.9333,
+      "test_accuracy": 0.92,
+      "circuit_depth": 27,
+      "two_qubit_gates": 16,
+      "total_gates": 60,
+      "num_parameters": 40,
+      "complexity_score": 0.536667,
+      "nd_cx": false,
+      "nd_depth": false,
+      "nd_complexity": false,
+      "nd_3d_acc_cx_depth": false,
+      "val_nd_cx": false,
+      "val_nd_depth": false,
+      "val_nd_complexity": false
+    },
+    {
+      "label": "Optimized VQC (arch_4169ee9360)",
+      "val_accuracy": 0.8833,
+      "test_accuracy": 0.9,
+      "circuit_depth": 10,
+      "two_qubit_gates": 1,
+      "total_gates": 37,
+      "num_parameters": 32,
+      "complexity_score": 0.116667,
+      "nd_cx": true,
+      "nd_depth": false,
+      "nd_complexity": false,
+      "nd_3d_acc_cx_depth": true,
+      "val_nd_cx": true,
+      "val_nd_depth": false,
+      "val_nd_complexity": false
+    }
+  ],
+  "observed_non_dominated_standardized": {
+    "test_acc_vs_cx": [
+      "Fixed Shallow VQC",
+      "Optimized VQC (arch_4169ee9360)"
+    ],
+    "test_acc_vs_depth": [
+      "Fixed Shallow VQC"
+    ],
+    "test_acc_vs_complexity": [
+      "Fixed Shallow VQC"
+    ],
+    "test_acc_vs_cx_and_depth_3d": [
+      "Fixed Shallow VQC",
+      "Optimized VQC (arch_4169ee9360)"
+    ]
+  },
+  "observed_non_dominated_validation_pool": {
+    "pool_size": 81,
+    "val_acc_vs_cx": [
+      "arch_21db4e0554",
+      "arch_a1d9c24c2f"
+    ],
+    "val_acc_vs_complexity": [
+      "arch_21db4e0554",
+      "arch_68e36ef298",
+      "arch_7055e3ef89",
+      "arch_a1d9c24c2f"
+    ]
+  }
+}

@@ -47,7 +47,7 @@ This project makes **no claim of quantum advantage** over classical machine lear
 1. **Classical Superiority on Benchmark Task:** On the 4-dimensional PCA Fashion-MNIST subproblem, Classical Linear and RBF SVMs achieve 100.00% test accuracy within 0.01 to 0.03 seconds. In contrast, simulated quantum classifiers require 15 to 30 seconds of training time.
 2. **Research Contribution:** The genuine research contribution of this work is **automated resource-aware quantum software engineering**:
    - Manually designing quantum ansatz circuits is inefficient and error-prone.
-   - This framework demonstrates that an automated multi-objective evolutionary search engine can autonomously discover compact circuit topologies that cut quantum depth by **58.3%** and parameter count by **33.3%** without sacrificing classification accuracy, making them substantially more viable for deployment on error-prone NISQ devices.
+   - Under our standardized protocol (`EXP-BENCH-20261120`), this framework demonstrates that an automated multi-objective evolutionary search engine can discover a compact circuit (`arch_4169ee9360`) cutting two-qubit CX gates by **83.33%** (`6 → 1`) and logical depth by **16.67%** (`12 → 10`) relative to the Fixed Standard VQC, while incurring a **+33.33%** parameter increase (`24 → 32`), **+8.82%** logical gate increase (`34 → 37`), and a five-percentage-point test accuracy decrease (`95% → 90%`). On this pilot task, the Fixed Shallow VQC achieves higher test accuracy (`99%`) and lower depth (`6`) using `3` CX gates.
 
 ---
 

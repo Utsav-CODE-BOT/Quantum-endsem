@@ -71,14 +71,14 @@ where:
 ### 2.2 Genetic Operators & Search Dynamics
 
 - **Chromosome Encoding:** Discrete gene vector representing $(\text{num\_layers}, \mathcal{G}, \text{entanglement\_type}, \text{entanglement\_freq})$.
-- **Selection:** Binary Tournament Selection with tournament size $k=2$.
+- **Selection:** Tournament Selection with default `tournament_size = 3` (`configs/evolutionary_search.yaml`).
 - **Crossover:** Uniform Gene Exchange with crossover probability $p_c = 0.70$.
 - **Mutation:** Discrete perturbation with mutation rate $p_m = 0.30$:
-  - Layer count mutation: $L \gets L \pm 1$ clamped to $[1, 6]$.
-  - Rotation gate mutation: Random replacement or addition from $\{R_x, R_y, R_z\}$.
+  - Layer count mutation: $L \gets L \pm 1$ clamped to `[1, 5]` (`layer_min=1`, `layer_max=5`).
+  - Rotation gate mutation: Random replacement from the allowed `ArchitectureSpace.rotation_gate_options` sets over $\{R_x, R_y, R_z\}$.
   - Entanglement topology mutation: Random swap between linear, circular, pairwise, none.
-  - Entanglement frequency mutation: $k \gets k \pm 1$ clamped to $[1, 3]$.
-- **Elitism:** The top individual ($n_{\text{elite}} = 1$) is guaranteed unconditional survival into the subsequent generation.
+  - Entanglement frequency mutation: Random toggle within configured options `(1, 2)`.
+- **Elitism:** Top `elite_count = 2` candidates survive unchanged across generations (`configs/evolutionary_search.yaml` and `EXP-SEARCH-4169EE9360`).
 - **Evaluation Caching:** SHA-256 chromosome hashing ensures duplicate circuit architectures are retrieved from cache in $\mathcal{O}(1)$ time without duplicate quantum simulator training.
 
 ---

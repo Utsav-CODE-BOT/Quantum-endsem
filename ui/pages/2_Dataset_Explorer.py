@@ -15,7 +15,7 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 
-from ui.components.charts import create_class_distribution_chart, create_pca_variance_plot
+from ui.components.charts import create_class_distribution_bar, create_pca_variance_plot
 from ui.components.sidebar import render_sidebar
 from ui.services.dataset_service import DatasetService
 from ui.utils.state import init_session_state
@@ -161,7 +161,7 @@ with col_dist1:
         "Class 0 (T-shirt/top)": int(np.sum(y_train == 0)),
         "Class 9 (Ankle boot)": int(np.sum(y_train == 1)),
     }
-    fig_class = create_class_distribution_chart(counts)
+    fig_class = create_class_distribution_bar(counts)
     st.plotly_chart(fig_class, use_container_width=True)
 
 with col_dist2:

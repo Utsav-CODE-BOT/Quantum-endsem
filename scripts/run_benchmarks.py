@@ -7,7 +7,7 @@ Models evaluated:
 4. Fixed Shallow VQC (1 layer)
 5. Fixed Standard Baseline VQC (2 layers)
 6. Fixed Deep VQC (4 layers)
-7. Evolutionary Search-Optimized VQC (compact Pareto candidate)
+7. Evolutionary Search-Optimized VQC (scalarized accuracy-resource-noise candidate)
 """
 
 from __future__ import annotations
