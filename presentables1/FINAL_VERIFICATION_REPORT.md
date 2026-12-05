@@ -35,25 +35,28 @@
 
 ## 2. Exact Corrections Applied
 
+*Note: On `2026-12-05` (branch `research-improvements-validation`), all submission deliverables in `presentables1/` were updated cleanly to add verified post-audit diagnostics and extensions while preserving historical `EXP-BENCH-20261120` / `EXP-SEARCH-4169EE9360` metrics.*
+
 ### A. PowerPoint Presentation (`Team21_QCA_Final_Presentation.pptx` & `.pdf`)
 - **Slide 1:** Updated team table to exact names (`Utsav D.`, `Tholeti Rishhav Sayyi`, `Busireddy Lakshmi Narasimha Reddy`) and course title `23AID303 – Quantum Computing and Algorithms`.
 - **Slide 6:** Deleted `Picture 2` and legacy overlapping shapes; built 6 native editable stage cards (`1. Fashion-MNIST Dataset` through `6. Final Held-Out Evaluation`), directional connectors, iteration loop indicator, and bottom formula summary bar with **`F(A) = 0.50 × Accuracy − 0.30 × Complexity + 0.20 × Robustness`** and `C(A) = 0.5 × [min(depth/50, 1) + min(CX/30, 1)]`, `RY` angle encoding, `~66.14%` training PCA variance, held-out test separation, and `arch_4169ee9360` summary.
-- **Slides 10 & 11:** Regenerated 300 DPI Times New Roman charts (`slide10_benchmark.png`, `slide11_noise.png`) placed neatly beside aligned tables (`100%, 100%, 40%, 99%, 95%, 92%, 90%` and `Ideal/Low/Medium/High: 95/93/95/95% vs. 90/89/90/89%`) with `EXP-BENCH-20261120` / `EXP-NOISE-20261120` metadata and explicit finite-shot Qiskit Aer notes.
-- **Slide 12:** Calibrated innovation bullets to state both `83.33%` CX reduction (`6 → 1`, `37 vs. 34` logical gates) against Fixed Standard VQC and Fixed Shallow VQC (`99%`, `3 CX`, `0.1100 vs. ~0.1167`), plus `98.89%` high-noise retention and `100%` classical SVM performance.
+- **Slide 8 (`2026-12-05` update):** Updated Verification row to **`178 passing pytest tests; ArchitectureSpace & UI checks`**.
+- **Slides 10 & 11:** Regenerated 300 DPI Times New Roman charts (`slide10_benchmark.png`, `slide11_noise.png`) placed neatly beside aligned tables (`100%, 100%, 40%, 99%, 95%, 92%, 90%` and `Ideal/Low/Medium/High: 95/93/95/95% vs. 90/89/90/89%`) with `EXP-BENCH-20261120` / `EXP-NOISE-20261120` metadata and finite-shot Qiskit Aer caveats. Slide 10 callout updated (`2026-12-05`) with Fixed Shallow VQC dominance (`99%, 3 CX`) and MLP diagnostic (`max_iter=300` on `[0, π]` vs. `100%` with `StandardScaler`).
+- **Slide 12:** Calibrated innovation bullets to state `83.33%` CX reduction (`6 → 1`, `37 vs. 34` logical gates) against Fixed Standard VQC and Fixed Shallow VQC (`99%`, `3 CX`, `0.1100 vs. ~0.1167`), plus (`2026-12-05`) 5-seed Random Search vs. EA (`0.6529 ± 0.0107` vs. `0.6366 ± 0.0220`, `5/5` RS wins), `COBYLA maxiter=75` (`Deep VQC 92%→100%`), `opt_level=3` transpilation (`1` CX vs. `37–58` CX), and `Class 0 vs. 6` (`81%` RBF SVM, `68–69%` QAS).
+- **Slide 13 (`2026-12-05` update):** Reconciled Limitations & Future Work to list post-audit completed hardening (`ArchitectureSpace` guards, 5-seed RS vs. EA, MLP diagnostics, `178` tests & `9/9` UI pages) vs. remaining hardware and scaling limits.
 - **Slide 14:** Added `Du, Y. et al. (2022)` citation (`npj Quantum Information, 8, 62`).
-- **Slides 1–15:** Verified all 15 speaker notes remain complete and aligned with slide updates; exported PDF directly via Microsoft PowerPoint COM.
+- **Slides 1–15:** Verified all 15 speaker notes remain complete and aligned with slide updates; exported PDF directly via Microsoft PowerPoint COM (`15` pages).
 
 ### B. University Report (`Team21_QCA_ProjectReport.pdf` & `Team21_QCA_ProjectReport_Overleaf.zip`)
 - Restored canonical entrypoint filename `ProjectReport(AID).tex` matching the Amrita template, preserving all three exact member names, `BL.AI.U4AID*` IDs, A4 12pt `report` class, `0.8in` margins, and `\onehalfspacing`.
 - Flattened RGBA transparency in `images/univA.png` onto pure white RGB so the Amrita logo renders crisply on both the title page and Bonafide Certificate.
 - Added `\usepackage{lmodern}` for crisp vector Type1 rendering (fixing `Havlíček` glyph extraction) and uppercase `\renewcommand{\bibname}{REFERENCES}` matching the TOC.
-- Updated `chapters/chapter5.tex`, `chapter6.tex`, and `chapter7.tex` with `66.14%` PCA variance details, exact 10-step evolutionary search workflow, verified `148/0/0` test summary (`test_report.json` provenance noted cleanly), Fixed Shallow VQC `0.1100` vs. `0.1167` comparison, clean `\raggedright` bullet wrapping, short LOT caption, and escaped `{NISQ}`, `{Fashion-MNIST}`, `{Python}`, `{Qiskit Aer}` in `mybib.bib`.
+- Updated `chapters/chapter5.tex`, `chapter6.tex`, `chapter7.tex`, and `conclusion.tex` (`2026-12-05`): `ArchitectureSpace` validation guards & `RandomSearchEngine`, `178` passing `pytest` tests + `9/9` `AppTest` UI pages (`Table 6.1`, preserving `148` archived `1061f67` baseline), `Section 7.6` + `Table 7.2` + `Fig. 7.5` (`scientific_extensions.png`) covering MLP root-cause diagnostics, 5-seed EA vs. RS (`5/5` RS), `maxiter=75`, `opt_level=3` transpilation, and `Class 0 vs. Class 6`, fitting cleanly inside **25 pages** (`1,118,596 bytes`).
 
 ### C. IEEE Conference Paper (`Team21_QCA_IEEE_Paper.pdf` & `Team21_QCA_IEEE_Paper_Source.zip`)
-- Replaced `\usepackage{flushend}` with `\usepackage[T1]{fontenc}`, `\usepackage[utf8]{inputenc}`, and `\usepackage{balance}` placed in Column 1 of Page 5.
+- Replaced `\usepackage{flushend}` with `\usepackage[T1]{fontenc}`, `\usepackage[utf8]{inputenc}`, and `\usepackage{balance}` cleanly before `\section{Discussion and Conclusion}`.
 - Updated author block with exact names (`Utsav D.`, `Tholeti Rishhav Sayyi`, `Busireddy Lakshmi Narasimha Reddy`) and `\phantom{Sayyi}` alignment so all three affiliation blocks align horizontally.
-- Added `66.14%` (`40.59%, 15.36%, 6.77%, 3.42%`) PCA explained variance in Section III.A, repository reference `\cite{team21repo2026}` in Section IV, Fixed Shallow VQC (`0.1100` vs. `0.1167`, `99.00%`) discussion in Section V.B, `CX` column in Table III (`tab:structure`), and `\allowbreak` hints on long experiment IDs/hashes.
-- Replaced single-strip `figures/workflow.png` with a legible 2-row 300 DPI single-column diagram matching IEEE column proportions.
+- Added (`2026-12-05`) updated `178`-test & 9-page UI verification in Section VI, new **Section IX (`Post-Audit Diagnostics and Extensions`)**, `Table IV` (5-seed search comparison), `Fig. 6` (`fig_rs_vs_ea.png`), and two-column `Fig. 7` (`fig_extensions.png`) expanding cleanly to **6 pages** (`5–7` IEEE range).
 
 ---
 
@@ -84,13 +87,13 @@
 
 ---
 
-## 5. Compilation & Export Results
+## 5. Compilation & Export Results (`2026-12-05` Final Refresh)
 
-- **`Team21_QCA_ProjectReport.pdf`:** Compiled cleanly (`ExitCode: 0`), 25 pages (`743,491 bytes`), 0 BibTeX warnings, 0 LaTeX warnings, 0 Overfull `\hbox`, 0 Underfull `\hbox`.
-- **`Team21_QCA_ProjectReport_Overleaf.zip`:** Clean source archive (17 files, 0 auxiliary/PDF build files); standalone extract + 3-pass compile passed (`ExitCode: 0`, 25 pages).
-- **`Team21_QCA_IEEE_Paper.pdf`:** Compiled cleanly (`ExitCode: 0`), 5 pages (`530,934 bytes`), 0 BibTeX warnings, 0 package warnings, 0 Overfull `\hbox`.
-- **`Team21_QCA_IEEE_Paper_Source.zip`:** Clean source archive (8 files, 0 auxiliary/PDF build files); standalone extract + 3-pass compile passed (`ExitCode: 0`, 5 pages).
-- **`Team21_QCA_Final_Presentation.pdf`:** Exported via PowerPoint COM (`15 pages`, `313,818 bytes`), visually matching `.pptx` 1:1.
+- **`Team21_QCA_ProjectReport.pdf`:** Compiled cleanly (`ExitCode: 0`), **25 pages** (`1,118,596 bytes`).
+- **`Team21_QCA_ProjectReport_Overleaf.zip`:** Clean source archive (`23` source files including new figures, `1,662,767 bytes`).
+- **`Team21_QCA_IEEE_Paper.pdf`:** Compiled cleanly (`ExitCode: 0`), **6 pages** (`1,124,024 bytes`).
+- **`Team21_QCA_IEEE_Paper_Source.zip`:** Clean source archive (`10` source files including `fig_rs_vs_ea.png` & `fig_extensions.png`, `945,841 bytes`).
+- **`Team21_QCA_Final_Presentation.pdf`:** Exported via PowerPoint COM (**15 pages**, `330,398 bytes`), matching `.pptx` (`361,327 bytes`).
 
 ---
 
@@ -98,13 +101,13 @@
 
 | File in `presentables1\` | Size (bytes) | Count | Target Range |
 |---|---:|---|---|
-| `Team21_QCA_Final_Presentation.pptx` | 2,157,475 | 15 slides | Exactly 15 slides |
-| `Team21_QCA_Final_Presentation.pdf` | 313,818 | 15 pages | Matches PPTX |
-| `Team21_QCA_ProjectReport.pdf` | 743,491 | 25 pages (front + i–v + 1–18) | 15–25 pages |
-| `Team21_QCA_ProjectReport_Overleaf.zip` | 513,471 | 17 source files | Clean Overleaf ZIP |
-| `Team21_QCA_IEEE_Paper.pdf` | 530,934 | 5 pages | 5–7 pages |
-| `Team21_QCA_IEEE_Paper_Source.zip` | 377,324 | 8 source files | Clean IEEE ZIP |
-| `FINAL_VERIFICATION_REPORT.md` | — | Verification audit | Submission record |
+| `Team21_QCA_Final_Presentation.pptx` | 361,327 | 15 slides | Exactly 15 slides |
+| `Team21_QCA_Final_Presentation.pdf` | 330,398 | 15 pages | Matches PPTX |
+| `Team21_QCA_ProjectReport.pdf` | 1,118,596 | 25 pages (front + i–v + 1–18) | 15–25 pages |
+| `Team21_QCA_ProjectReport_Overleaf.zip` | 1,662,767 | 23 source files | Clean Overleaf ZIP |
+| `Team21_QCA_IEEE_Paper.pdf` | 1,124,024 | 6 pages | 5–7 pages |
+| `Team21_QCA_IEEE_Paper_Source.zip` | 945,841 | 10 source files | Clean IEEE ZIP |
+| `FINAL_VERIFICATION_REPORT.md` | — | Updated audit record (`2026-12-05`) | Submission record |
 
 ---
 
